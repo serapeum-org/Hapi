@@ -136,5 +136,5 @@ class RiverGeometry:
         for raster in paths:
             # Five handles, closed as each raster is read: see FlowNetwork.from_rasters.
             with Dataset.read_file(raster) as dataset:
-                arrays.append(dataset.read_array(band=0))
+                arrays.append(dataset.io.read_array(band=0))
         return cls(*arrays)

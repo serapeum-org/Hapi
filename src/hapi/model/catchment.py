@@ -517,7 +517,7 @@ class Catchment:
         on belongs to :class:`~hapi.inputs.FlowNetwork`, so this reader no longer derives
         rows, columns, the no-data value or the domain count from a second raster.
 
-        No-data handling is delegated to pyramids via `read_array(masked=True)`, so
+        No-data handling is delegated to pyramids via `io.read_array(masked=True)`, so
         cells outside the catchment become `NaN`. The array is promoted to floating point so masked cells can
         hold `NaN`.
 
@@ -589,7 +589,7 @@ class Catchment:
             # grid itself comes from the flow network, so this reader no longer redefines
             # rows, cols, no_data_value or no_elem from a second raster.
             self.flow_path_length_arr = np.ma.filled(
-                fpl.read_array(band=0, masked=True).astype(float), np.nan
+                fpl.io.read_array(band=0, masked=True).astype(float), np.nan
             )
             _warn_if_no_sentinel(fpl, "flow path length")
 
@@ -866,7 +866,7 @@ class Catchment:
         # case-insensitively here, where the string test missed `.GeoJSON`.
         if Path(path).suffix.lower() == ".geojson":
             # FeatureCollection is-a GeoDataFrame, so every downstream consumer
-            # (.loc, .columns, map_to_array_coordinates) is unaffected. The old
+            # (.loc, .columns, cell.rowcol) is unaffected. The old
             # `driver="GeoJSON"` was a write-time option that pyogrio warned about
             # and ignored on read, so it is dropped.
             self.GaugesTable = FeatureCollection.read_file(path)
@@ -898,7 +898,7 @@ class Catchment:
             # if hasattr(self, 'flow_acc'):
             # calculate the nearest cell to each station
             dataset = Dataset.read_file(flow_acc_file)
-            loc_arr = dataset.map_to_array_coordinates(self.GaugesTable)
+            loc_arr = dataset.cell.rowcol(self.GaugesTable, clip=True)
             self.GaugesTable.loc[:, ["cell_row", "cell_col"]] = loc_arr
 
         logger.debug("Gauge Table is read successfully")

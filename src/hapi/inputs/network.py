@@ -70,7 +70,7 @@ class FlowNetwork:
     it came from.
 
     Cells outside the domain are `NaN` in both arrays: masking is delegated to pyramids
-    via `read_array(masked=True)`, which compares integer bands to the sentinel exactly
+    via `io.read_array(masked=True)`, which compares integer bands to the sentinel exactly
     and honours a band's GDAL mask.
 
     Attributes:
@@ -393,7 +393,7 @@ class FlowNetwork:
         with Dataset.read_file(flow_acc) as acc:
             _warn_if_no_sentinel(acc, "flow accumulation")
             acc_arr = np.ma.filled(
-                acc.read_array(band=0, masked=True).astype(float), np.nan
+                acc.io.read_array(band=0, masked=True).astype(float), np.nan
             )
             transform = acc.transform
 
@@ -402,7 +402,7 @@ class FlowNetwork:
             with DEM.read_file(flow_dir) as direction:
                 _warn_if_no_sentinel(direction, "flow direction")
                 dir_arr = np.ma.filled(
-                    direction.read_array(band=0, masked=True).astype(float), np.nan
+                    direction.io.read_array(band=0, masked=True).astype(float), np.nan
                 )
                 codes = set(np.unique(_to_int_codes(dir_arr)).tolist())
                 if not codes <= set(D8_CODES):

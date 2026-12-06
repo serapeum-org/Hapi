@@ -98,7 +98,7 @@ class Parameters:
 
         Note:
             Cells outside the catchment are identified by pyramids via
-            `read_array(masked=True)` and stored as `NaN` in
+            `io.read_array(masked=True)` and stored as `NaN` in
             :attr:`raster_array`, which is promoted to floating point so it can hold
             them. `no_elem`, `celli`/`cellj` and the width of :attr:`Par2d` all
             derive from that mask, so the parameter vector length follows the raster's
@@ -219,7 +219,7 @@ class Parameters:
         # also honours the band's GDAL mask band. Filling with NaN keeps the
         # float-array-with-NaN contract the rest of this class relies on.
         self.raster_array = np.ma.filled(
-            raster.read_array(band=0, masked=True).astype(float), np.nan
+            raster.io.read_array(band=0, masked=True).astype(float), np.nan
         )
         # get the shape of the raster
         self.rows = raster.rows
@@ -250,7 +250,7 @@ class Parameters:
             self.no_elem = len(self.values)
         else:
             # Count the cells the pyramids mask left intact (see
-            # FlowNetwork.no_elem for why not Dataset.count_domain_cells).
+            # FlowNetwork.no_elem for why not Dataset.analysis.count_domain_cells).
             self.no_elem = int(np.count_nonzero(~np.isnan(self.raster_array)))
 
         self.no_parameters = no_parameters
@@ -648,7 +648,7 @@ class Parameters:
                 (e.g., after cropping with a polygon).
         """
         # Use DEM raster information to run all loops
-        dem_a = dem.read_array(band=0)
+        dem_a = dem.io.read_array(band=0)
         no_val = np.float32(dem.no_data_value[0])
         rows = dem.rows
         cols = dem.columns
@@ -657,10 +657,10 @@ class Parameters:
         fd_index = DEM(flow_direction.raster).flow_direction_index()
 
         # read the river location raster
-        river_a = river.read_array(band=0)
+        river_a = river.io.read_array(band=0)
 
         # read the flow path length raster
-        fpl_a = flow_path_length.read_array(band=0)
+        fpl_a = flow_path_length.io.read_array(band=0)
 
         # trace the flow direction to the nearest river reach and store the location
         # of that nearest reach

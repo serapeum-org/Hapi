@@ -111,7 +111,7 @@ class DEM(Dataset):
         cols = self.columns
         rows = self.rows
 
-        fd = self.read_array(band=0)
+        fd = self.io.read_array(band=0)
         fd_val = np.unique(fd[~np.isclose(fd, no_val, rtol=0.00001)])
         valid_codes = set(offsets)
         if not all(int(v) in valid_codes for v in fd_val):

@@ -783,7 +783,7 @@ class MeteoInputs:
         whatever `to_netcdf` called the band.
 
         The first file seeds the container and the other two are copied in with
-        `NetCDF.add_variable`; nothing touches disk until the write, so the sources are left
+        `NetCDF.variables.add`; nothing touches disk until the write, so the sources are left
         as they are.
 
         Args:
@@ -824,12 +824,12 @@ class MeteoInputs:
 
         (seed_name, seed_path), *rest = sources.items()
         combined = NetCDF.read_file(seed_path)
-        combined.rename_variable(combined.variable_names[0], seed_name)
+        combined.variables.rename(combined.variable_names[0], seed_name)
 
         for name, source in rest:
             holder = NetCDF.read_file(source)
-            combined.add_variable(holder)
-            combined.rename_variable(holder.variable_names[0], name)
+            combined.variables.add(holder)
+            combined.variables.rename(holder.variable_names[0], name)
 
         out = Path(out_path)
         out.unlink(missing_ok=True)
