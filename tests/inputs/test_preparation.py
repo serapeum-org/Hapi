@@ -97,6 +97,112 @@ class TestExtractParameters:
     #     ).all()
 
 
+@pytest.fixture
+def max_min_parameter_set(tmp_path, coello_basin, monkeypatch) -> None:
+    """Write synthetic `max/` and `min/` HBV parameter sets over the Coello basin.
+
+    `extract_parameters_boundaries` reads two directories of 18 rasters and reports one
+    statistic from each, so the two sets must be distinguishable: a `max` raster holds
+    `PARAMETER_OUTSIDE_OFFSET + position` over the basin and a `min` raster holds
+    `position`. A bound read back therefore says which directory it came from, which is
+    what catches the two loops being wired to the same one.
+
+    Each raster also carries a different value in a border ring the basin cannot reach, so
+    an unmasked read reports the ring value instead of the basin value.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+        coello_basin: The Coello catchment polygon fixture.
+        monkeypatch: Pytest monkeypatch fixture, used to point `HAPI_DATA_DIR` here.
+    """
+    x_min, y_min, x_max, y_max = coello_basin.to_crs(crs=PARAMETER_EPSG).total_bounds
+    ring = int(PARAMETER_MARGIN / PARAMETER_CELL_SIZE)
+    cols = 2 * ring + ceil((x_max - x_min) / PARAMETER_CELL_SIZE)
+    rows = 2 * ring + ceil((y_max - y_min) / PARAMETER_CELL_SIZE)
+
+    for bound, offset in (("max", PARAMETER_OUTSIDE_OFFSET), ("min", 0)):
+        directory = tmp_path / bound
+        directory.mkdir()
+        for position, name in enumerate(PARAMETERS_LIST, start=1):
+            inside = offset + position
+            array = np.full((rows, cols), float(inside + 1), dtype=np.float32)
+            array[ring:-ring, ring:-ring] = float(inside)
+            Dataset.from_array(
+                array,
+                geo_ref=GeoReference(
+                    geo=(
+                        x_min - PARAMETER_MARGIN,
+                        PARAMETER_CELL_SIZE,
+                        0.0,
+                        y_max + PARAMETER_MARGIN,
+                        0.0,
+                        -PARAMETER_CELL_SIZE,
+                    ),
+                    epsg=PARAMETER_EPSG,
+                ),
+                no_data_value=-9999.0,
+                path=directory / f"{name}.tif",
+            ).close()
+
+    monkeypatch.setenv("HAPI_DATA_DIR", str(tmp_path))
+
+
+def test_extract_parameters_boundaries_reads_each_bound_from_its_directory(
+    coello_basin: FeatureCollection, max_min_parameter_set
+):
+    """Test that the upper bound comes from `max/` and the lower from `min/`.
+
+    Args:
+        coello_basin: The Coello catchment polygon fixture.
+        max_min_parameter_set: Synthetic `max/` and `min/` sets under `HAPI_DATA_DIR`.
+
+    Test scenario:
+        The real test of this reader is `fig_share`-marked, so it needs the FigShare
+        download and never runs in CI -- which left the two zonal-statistics calls
+        unexercised. The two sets are offset by a known constant, so swapping the
+        directories or reading the wrong column shows up as a numeric mismatch rather than
+        as a plausible-looking frame.
+    """
+    par = Inputs.extract_parameters_boundaries(coello_basin)
+
+    positions = np.arange(1, len(PARAMETERS_LIST) + 1, dtype=float)
+
+    assert list(par.index) == PARAMETERS_LIST, (
+        f"expected one row per parameter in PARAMETERS_LIST order, got {list(par.index)}"
+    )
+    np.testing.assert_allclose(
+        par["ub"].to_numpy(dtype=float),
+        positions + PARAMETER_OUTSIDE_OFFSET,
+        err_msg="ub must be the max/ raster's basin value, one per parameter",
+    )
+    np.testing.assert_allclose(
+        par["lb"].to_numpy(dtype=float),
+        positions,
+        err_msg="lb must be the min/ raster's basin value, one per parameter",
+    )
+
+
+def test_extract_parameters_boundaries_requires_the_max_and_min_directories(
+    coello_basin: FeatureCollection, tmp_path, monkeypatch
+):
+    """Test that a data directory without `max/` and `min/` is refused.
+
+    Args:
+        coello_basin: The Coello catchment polygon fixture.
+        tmp_path: Pytest temporary directory.
+        monkeypatch: Pytest monkeypatch fixture, used to point `HAPI_DATA_DIR` here.
+
+    Test scenario:
+        `HAPI_DATA_DIR` is where the FigShare download lands, so on a machine that has
+        never run it the directory exists but is empty. The reader has to say so rather
+        than failing later inside pyramids on a missing file.
+    """
+    monkeypatch.setenv("HAPI_DATA_DIR", str(tmp_path))
+
+    with pytest.raises(FileNotFoundError):
+        Inputs.extract_parameters_boundaries(coello_basin)
+
+
 @pytest.mark.fig_share
 def test_extract_parameters_boundaries(
     download_max_min_parameter, coello_basin: FeatureCollection
