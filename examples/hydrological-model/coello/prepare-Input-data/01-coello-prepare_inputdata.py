@@ -56,7 +56,7 @@ Path(new_folder_path).mkdir(parents=True, exist_ok=True)
 for file in sorted(Path(evap_out_path).glob("*.tif")):
     dataset = Dataset.read_file(str(file))
     # apply operates on the domain cells only and keeps the no-data cells
-    dataset.apply(np.abs).to_file(f"{new_folder_path}/{file.name}")
+    dataset.apply(np.abs).io.to_file(f"{new_folder_path}/{file.name}")
 
 """
 in order to run the model all inputs have to have the same number of rows and columns.
@@ -77,4 +77,4 @@ aligned_soil = soil.align(dem)
 masked_soil = aligned_soil.crop(dem)
 
 # save the new raster
-masked_soil.to_file(f"{gis_data_path}/soil_classes_aligned.tif")
+masked_soil.io.to_file(f"{gis_data_path}/soil_classes_aligned.tif")
