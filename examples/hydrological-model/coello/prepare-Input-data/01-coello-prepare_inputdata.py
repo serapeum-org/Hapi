@@ -56,11 +56,11 @@ Path(new_folder_path).mkdir(parents=True, exist_ok=True)
 for file in sorted(Path(evap_out_path).glob("*.tif")):
     dataset = Dataset.read_file(str(file))
     # apply operates on the domain cells only and keeps the no-data cells
-    dataset.apply(np.abs).io.to_file(f"{new_folder_path}/{file.name}")
+    dataset.analysis.apply(np.abs).io.to_file(f"{new_folder_path}/{file.name}")
 
 """
 in order to run the model all inputs have to have the same number of rows and columns.
-`Dataset.align` resamples a raster and copies the coordinate system, the number of
+`Dataset.spatial.align` resamples a raster and copies the coordinate system, the number of
 rows/columns, and the cell size from a source raster (the DEM raster).
 """
 
@@ -69,12 +69,12 @@ dem = Dataset.read_file(dem_path)
 soil = Dataset.read_file(soil_path)
 
 # align the soil raster to the DEM alignment
-aligned_soil = soil.align(dem)
+aligned_soil = soil.spatial.align(dem)
 
 # the no-data cells are still different: some cells are no-data in the soil
 # raster but not in the DEM raster. Crop with the DEM as a raster mask so both
 # rasters share the same no-data cells.
-masked_soil = aligned_soil.crop(dem)
+masked_soil = aligned_soil.spatial.crop(dem)
 
 # save the new raster
 masked_soil.io.to_file(f"{gis_data_path}/soil_classes_aligned.tif")

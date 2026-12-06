@@ -78,7 +78,7 @@ name. `2m-temperature` is a state variable and `evaporation` is a flux; `op="aut
 to each.
 
 Note that ERA5 evaporation is negative by convention (downward fluxes are positive), so the values have to be
-flipped before the model reads them - `01-coello-prepare_inputdata.py` does that with `Dataset.apply(np.abs)`.
+flipped before the model reads them - `01-coello-prepare_inputdata.py` does that with `Dataset.analysis.apply(np.abs)`.
 
 The raw NetCDF is kept in its own folder so the per-date GeoTIFFs sit in a directory holding nothing else -
 `Inputs.prepare_inputs` reads a whole folder at once.
