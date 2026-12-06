@@ -30,7 +30,7 @@ conda install -c conda-forge hapi
 ## Dependencies
 
 Hapi installs its dependencies automatically. GDAL does **not** need to be installed
-separately: it ships vendored inside the `pyramids-gis` wheel, which Hapi depends on.
+separately: it ships vendored inside the `pyramids-core` wheel, which Hapi depends on.
 
 You can check the versions of the libraries Hapi depends on at
 [libraries.io](https://libraries.io/github/serapeum-org/Hapi).

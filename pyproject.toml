@@ -26,7 +26,7 @@ classifiers = [
 requires-python = ">= 3.11, <4"
 
 dependencies = [
-    "pyramids-gis >=0.63.0",
+    "pyramids-core >=0.86.0",
     "loguru >=0.7.2",
     "numpy >=2.1.3",
     "pandas >=3.0.0",
@@ -50,7 +50,12 @@ dependencies = [
 # Meteorological input downloads (CHIRPS, ERA5). Optional because the model itself runs on
 # rasters that are already on disk; only the download examples import it. `earthlens[ecmwf]`
 # pulls cdsapi, which the ERA5 backend needs.
-inputs = ["earthlens[ecmwf] >=0.12.0"]
+# Floor at 0.29: earthlens-core 0.29.0 is the first release to depend on `pyramids-core`
+# rather than the deprecated `pyramids-gis` alias distribution. An older earthlens drags
+# the alias back in, and pyramids warns at import when it finds the alias installed.
+# Not floored higher because earthlens >=0.32 requires Python >=3.11.5, which this
+# project's `requires-python = ">= 3.11"` excludes; the solver takes the newest that fits.
+inputs = ["earthlens[ecmwf] >=0.29.0"]
 
 [dependency-groups]
 dev = [

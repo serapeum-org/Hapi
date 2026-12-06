@@ -426,7 +426,7 @@ class TestVectorTypes:
         Test scenario:
             geopandas was dropped from ``[project].dependencies`` because nothing in
             ``src/hapi`` imports it any more — it arrives transitively through
-            pyramids-gis. That matters beyond tidiness: pyramids excludes geopandas on
+            pyramids-core. That matters beyond tidiness: pyramids excludes geopandas on
             win_arm64 (it vendors the vector stack there), and Hapi's unconditional pin
             overrode that exclusion. This scan keeps the import from creeping back and
             re-breaking that platform.
@@ -473,7 +473,7 @@ class TestVectorTypes:
 
         assert not any("geopandas" in spec for spec in declared), (
             "geopandas is declared again in [project].dependencies but nothing in "
-            "src/hapi imports it; it arrives transitively via pyramids-gis, which "
+            "src/hapi imports it; it arrives transitively via pyramids-core, which "
             "deliberately excludes it on win_arm64"
         )
 

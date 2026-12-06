@@ -7,7 +7,7 @@ name: Pure Wheel - Build & Test
 # a runtime dependency that is only ever present because pixi installed it, or a broken
 # console script.
 #
-# hapi-nile is pure Python: GDAL arrives vendored inside the pyramids-gis wheel, so no
+# hapi-nile is pure Python: GDAL arrives vendored inside the pyramids-core wheel, so no
 # conda environment or system GDAL is needed here — that is exactly what this job
 # proves.
 
@@ -99,7 +99,7 @@ jobs:
 
       - name: Install the wheel
         shell: bash
-        # --only-binary=:all: keeps the run honest: every dependency (pyramids-gis with
+        # --only-binary=:all: keeps the run honest: every dependency (pyramids-core with
         # its vendored GDAL included) must resolve to a wheel, with no source build.
         #
         #
