@@ -3378,7 +3378,7 @@ carries no result attributes of its own and no forwarding properties.</p>
 <span class="sd">        on belongs to :class:`~hapi.inputs.FlowNetwork`, so this reader no longer derives</span>
 <span class="sd">        rows, columns, the no-data value or the domain count from a second raster.</span>
 
-<span class="sd">        No-data handling is delegated to pyramids via `read_array(masked=True)`, so</span>
+<span class="sd">        No-data handling is delegated to pyramids via `io.read_array(masked=True)`, so</span>
 <span class="sd">        cells outside the catchment become `NaN`. The array is promoted to floating point so masked cells can</span>
 <span class="sd">        hold `NaN`.</span>
 
@@ -3450,7 +3450,7 @@ carries no result attributes of its own and no forwarding properties.</p>
             <span class="c1"># grid itself comes from the flow network, so this reader no longer redefines</span>
             <span class="c1"># rows, cols, no_data_value or no_elem from a second raster.</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">flow_path_length_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">filled</span><span class="p">(</span>
-                <span class="n">fpl</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">masked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+                <span class="n">fpl</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">masked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
             <span class="p">)</span>
             <span class="n">_warn_if_no_sentinel</span><span class="p">(</span><span class="n">fpl</span><span class="p">,</span> <span class="s2">"flow path length"</span><span class="p">)</span>
 
@@ -3727,7 +3727,7 @@ carries no result attributes of its own and no forwarding properties.</p>
         <span class="c1"># case-insensitively here, where the string test missed `.GeoJSON`.</span>
         <span class="k">if</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">".geojson"</span><span class="p">:</span>
             <span class="c1"># FeatureCollection is-a GeoDataFrame, so every downstream consumer</span>
-            <span class="c1"># (.loc, .columns, map_to_array_coordinates) is unaffected. The old</span>
+            <span class="c1"># (.loc, .columns, cell.rowcol) is unaffected. The old</span>
             <span class="c1"># `driver="GeoJSON"` was a write-time option that pyogrio warned about</span>
             <span class="c1"># and ignored on read, so it is dropped.</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">GaugesTable</span> <span class="o">=</span> <span class="n">FeatureCollection</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
@@ -3759,7 +3759,7 @@ carries no result attributes of its own and no forwarding properties.</p>
             <span class="c1"># if hasattr(self, 'flow_acc'):</span>
             <span class="c1"># calculate the nearest cell to each station</span>
             <span class="n">dataset</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">flow_acc_file</span><span class="p">)</span>
-            <span class="n">loc_arr</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">map_to_array_coordinates</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">GaugesTable</span><span class="p">)</span>
+            <span class="n">loc_arr</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">rowcol</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">GaugesTable</span><span class="p">,</span> <span class="n">clip</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">GaugesTable</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="p">[</span><span class="s2">"cell_row"</span><span class="p">,</span> <span class="s2">"cell_col"</span><span class="p">]]</span> <span class="o">=</span> <span class="n">loc_arr</span>
 
         <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Gauge Table is read successfully"</span><span class="p">)</span>
@@ -6385,7 +6385,7 @@ reading the CSV. Default is "".</p>
 <p>Reads the flow path length raster into <code>flow_path_length_arr</code>. The grid it sits
 on belongs to :class:<code>~hapi.inputs.FlowNetwork</code>, so this reader no longer derives
 rows, columns, the no-data value or the domain count from a second raster.</p>
-<p>No-data handling is delegated to pyramids via <code>read_array(masked=True)</code>, so
+<p>No-data handling is delegated to pyramids via <code>io.read_array(masked=True)</code>, so
 cells outside the catchment become <code>NaN</code>. The array is promoted to floating point so masked cells can
 hold <code>NaN</code>.</p>
 
@@ -6608,7 +6608,7 @@ GDAL can open is accepted, not only GeoTIFF.</p>
 <span class="sd">    on belongs to :class:`~hapi.inputs.FlowNetwork`, so this reader no longer derives</span>
 <span class="sd">    rows, columns, the no-data value or the domain count from a second raster.</span>
 
-<span class="sd">    No-data handling is delegated to pyramids via `read_array(masked=True)`, so</span>
+<span class="sd">    No-data handling is delegated to pyramids via `io.read_array(masked=True)`, so</span>
 <span class="sd">    cells outside the catchment become `NaN`. The array is promoted to floating point so masked cells can</span>
 <span class="sd">    hold `NaN`.</span>
 
@@ -6680,7 +6680,7 @@ GDAL can open is accepted, not only GeoTIFF.</p>
         <span class="c1"># grid itself comes from the flow network, so this reader no longer redefines</span>
         <span class="c1"># rows, cols, no_data_value or no_elem from a second raster.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">flow_path_length_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">filled</span><span class="p">(</span>
-            <span class="n">fpl</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">masked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+            <span class="n">fpl</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">masked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
         <span class="p">)</span>
         <span class="n">_warn_if_no_sentinel</span><span class="p">(</span><span class="n">fpl</span><span class="p">,</span> <span class="s2">"flow path length"</span><span class="p">)</span>
 
@@ -7117,7 +7117,7 @@ in the gauge table. Default is "%Y-%m-%d".</p>
     <span class="c1"># case-insensitively here, where the string test missed `.GeoJSON`.</span>
     <span class="k">if</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">suffix</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">".geojson"</span><span class="p">:</span>
         <span class="c1"># FeatureCollection is-a GeoDataFrame, so every downstream consumer</span>
-        <span class="c1"># (.loc, .columns, map_to_array_coordinates) is unaffected. The old</span>
+        <span class="c1"># (.loc, .columns, cell.rowcol) is unaffected. The old</span>
         <span class="c1"># `driver="GeoJSON"` was a write-time option that pyogrio warned about</span>
         <span class="c1"># and ignored on read, so it is dropped.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">GaugesTable</span> <span class="o">=</span> <span class="n">FeatureCollection</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
@@ -7149,7 +7149,7 @@ in the gauge table. Default is "%Y-%m-%d".</p>
         <span class="c1"># if hasattr(self, 'flow_acc'):</span>
         <span class="c1"># calculate the nearest cell to each station</span>
         <span class="n">dataset</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">flow_acc_file</span><span class="p">)</span>
-        <span class="n">loc_arr</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">map_to_array_coordinates</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">GaugesTable</span><span class="p">)</span>
+        <span class="n">loc_arr</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">cell</span><span class="o">.</span><span class="n">rowcol</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">GaugesTable</span><span class="p">,</span> <span class="n">clip</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">GaugesTable</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="p">[</span><span class="s2">"cell_row"</span><span class="p">,</span> <span class="s2">"cell_col"</span><span class="p">]]</span> <span class="o">=</span> <span class="n">loc_arr</span>
 
     <span class="n">logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="s2">"Gauge Table is read successfully"</span><span class="p">)</span>

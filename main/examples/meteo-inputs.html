@@ -1645,8 +1645,9 @@ name. Use the catalog to look up the codes:</p>
 the NetCDF in its own folder leaves the GeoTIFF directory holding nothing else, since <code>prepare_inputs</code> reads a
 whole folder at once.</p>
 <p>ERA5 evapotranspiration is negative by convention — the meteorological convention is that downward vertical fluxes
-are positive — so the values must be flipped before the model reads them. <code>Dataset.apply(np.abs)</code> does that; see
-<code>01-coello-prepare_inputdata.py</code> in the <a href="https://github.com/serapeum-org/Hapi/tree/main/examples/hydrological-model/coello/prepare-Input-data">prepare-Input-data examples</a>.</p>
+are positive — so the values must be flipped before the model reads them.
+<code>Dataset.analysis.apply(np.abs)</code> does that; see <code>01-coello-prepare_inputdata.py</code> in the
+<a href="https://github.com/serapeum-org/Hapi/tree/main/examples/hydrological-model/coello/prepare-Input-data">prepare-Input-data examples</a>.</p>
 <h2 id="matching-the-file-names-when-reading-the-rasters"><a class="toclink" href="#matching-the-file-names-when-reading-the-rasters">Matching the file names when reading the rasters</a><a class="headerlink" href="#matching-the-file-names-when-reading-the-rasters" title="Permanent link">#</a></h2>
 <p><code>MeteoInputs.from_rasters</code> locates the date in each file name with <code>regex_string</code> and parses it with
 <code>file_name_data_fmt</code>, so the two must match the names the backend produced:</p>
