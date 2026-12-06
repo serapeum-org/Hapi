@@ -2752,18 +2752,7 @@ and hydrologic response units (HRUs).</p>
 <span class="normal">867</span>
 <span class="normal">868</span>
 <span class="normal">869</span>
-<span class="normal">870</span>
-<span class="normal">871</span>
-<span class="normal">872</span>
-<span class="normal">873</span>
-<span class="normal">874</span>
-<span class="normal">875</span>
-<span class="normal">876</span>
-<span class="normal">877</span>
-<span class="normal">878</span>
-<span class="normal">879</span>
-<span class="normal">880</span>
-<span class="normal">881</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Parameters</span><span class="p">:</span>
+<span class="normal">870</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Parameters</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Parameter distribution class for hydrological model calibration.</span>
 
 <span class="sd">    The Parameters class distributes values from a parameter vector during</span>
@@ -3524,24 +3513,13 @@ and hydrologic response units (HRUs).</p>
 <span class="sd">            before calling this method: `raster`, `no_parameters`,</span>
 <span class="sd">            `no_lumped_par`, and `HRUs`.</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">HRUs</span><span class="p">:</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_lumped_par</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="c1"># self.ParametersNO = (self.no_elem *( self.no_parameters - self.no_lumped_par)) + self.no_lumped_par</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">ParametersNO</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">no_elem</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_parameters</span>
-                <span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_lumped_par</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="c1"># if there is no lumped parameters</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">ParametersNO</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_elem</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_parameters</span>
+        <span class="c1"># `HRUs` does not enter the count: the branch on it used to carry two</span>
+        <span class="c1"># byte-identical bodies, so the total is the same either way.</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_lumped_par</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ParametersNO</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">no_elem</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_parameters</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_lumped_par</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_lumped_par</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="c1"># self.ParametersNO = (self.no_elem * (self.no_parameters - self.no_lumped_par)) + self.no_lumped_par</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">ParametersNO</span> <span class="o">=</span> <span class="p">(</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">no_elem</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_parameters</span>
-                <span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_lumped_par</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="c1"># if there is no lumped parameters</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">ParametersNO</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_elem</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_parameters</span>
+            <span class="c1"># if there is no lumped parameters</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ParametersNO</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_elem</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_parameters</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">save_parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Save distributed parameters as raster files.</span>
@@ -5964,18 +5942,7 @@ before calling this method: <code>raster</code>, <code>no_parameters</code>,
 <span class="normal">787</span>
 <span class="normal">788</span>
 <span class="normal">789</span>
-<span class="normal">790</span>
-<span class="normal">791</span>
-<span class="normal">792</span>
-<span class="normal">793</span>
-<span class="normal">794</span>
-<span class="normal">795</span>
-<span class="normal">796</span>
-<span class="normal">797</span>
-<span class="normal">798</span>
-<span class="normal">799</span>
-<span class="normal">800</span>
-<span class="normal">801</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">parameters_number</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="normal">790</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">parameters_number</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Calculate the total number of parameters for the optimization.</span>
 
 <span class="sd">    Calculates the number of parameters that the optimization</span>
@@ -5991,24 +5958,13 @@ before calling this method: <code>raster</code>, <code>no_parameters</code>,
 <span class="sd">        before calling this method: `raster`, `no_parameters`,</span>
 <span class="sd">        `no_lumped_par`, and `HRUs`.</span>
 <span class="sd">    """</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">HRUs</span><span class="p">:</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_lumped_par</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="c1"># self.ParametersNO = (self.no_elem *( self.no_parameters - self.no_lumped_par)) + self.no_lumped_par</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">ParametersNO</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">no_elem</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_parameters</span>
-            <span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_lumped_par</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="c1"># if there is no lumped parameters</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">ParametersNO</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_elem</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_parameters</span>
+    <span class="c1"># `HRUs` does not enter the count: the branch on it used to carry two</span>
+    <span class="c1"># byte-identical bodies, so the total is the same either way.</span>
+    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_lumped_par</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ParametersNO</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">no_elem</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_parameters</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_lumped_par</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_lumped_par</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="c1"># self.ParametersNO = (self.no_elem * (self.no_parameters - self.no_lumped_par)) + self.no_lumped_par</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">ParametersNO</span> <span class="o">=</span> <span class="p">(</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">no_elem</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_parameters</span>
-            <span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_lumped_par</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="c1"># if there is no lumped parameters</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">ParametersNO</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_elem</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_parameters</span>
+        <span class="c1"># if there is no lumped parameters</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ParametersNO</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_elem</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">no_parameters</span>
 </code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -6122,7 +6078,18 @@ set before calling this method: <code>DistParFn</code>, <code>raster</code>,
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/hapi/calibration/distribution.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">803</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">792</span>
+<span class="normal">793</span>
+<span class="normal">794</span>
+<span class="normal">795</span>
+<span class="normal">796</span>
+<span class="normal">797</span>
+<span class="normal">798</span>
+<span class="normal">799</span>
+<span class="normal">800</span>
+<span class="normal">801</span>
+<span class="normal">802</span>
+<span class="normal">803</span>
 <span class="normal">804</span>
 <span class="normal">805</span>
 <span class="normal">806</span>
@@ -6189,18 +6156,7 @@ set before calling this method: <code>DistParFn</code>, <code>raster</code>,
 <span class="normal">867</span>
 <span class="normal">868</span>
 <span class="normal">869</span>
-<span class="normal">870</span>
-<span class="normal">871</span>
-<span class="normal">872</span>
-<span class="normal">873</span>
-<span class="normal">874</span>
-<span class="normal">875</span>
-<span class="normal">876</span>
-<span class="normal">877</span>
-<span class="normal">878</span>
-<span class="normal">879</span>
-<span class="normal">880</span>
-<span class="normal">881</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">save_parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">):</span>
+<span class="normal">870</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">save_parameters</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Save distributed parameters as raster files.</span>
 
 <span class="sd">    Takes the generated 3D parameter array and saves each parameter</span>
