@@ -799,7 +799,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../api/runs.html" class="md-nav__link">
+      <a href="../api/validated.html" class="md-nav__link">
         
   
   
@@ -967,7 +967,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../api/distrrm.html" class="md-nav__link">
+      <a href="../api/engine-distributed.html" class="md-nav__link">
         
   
   
@@ -1079,7 +1079,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../api/rrm-parameters.html" class="md-nav__link">
+      <a href="../api/calibration-distribution.html" class="md-nav__link">
         
   
   
@@ -1565,12 +1565,12 @@
 <p>To calibrate the HBV lumped model inside Hapi you need to follow the same steps of running the lumped model with few extra steps to define the requirement of the calibration algorithm.</p>
 <p><div class="highlight"><pre><span></span><code>    <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dt</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">hapi.rrm.hbv_bergestrom92</span><span class="w"> </span><span class="kn">import</span> <span class="n">HBVBergestrom92</span> <span class="k">as</span> <span class="n">HBVLumped</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">hapi.conceptual.hbv_bergestrom92</span><span class="w"> </span><span class="kn">import</span> <span class="n">HBVBergestrom92</span> <span class="k">as</span> <span class="n">HBVLumped</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">hapi.calibration</span><span class="w"> </span><span class="kn">import</span> <span class="n">Calibration</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">hapi.catchment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catchment</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">hapi.model.catchment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catchment</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">hapi.conceptual</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParameterSet</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">hapi.routing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Routing</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">hapi.run</span><span class="w"> </span><span class="kn">import</span> <span class="n">Run</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">hapi.engine.routing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Routing</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">hapi.engine.run</span><span class="w"> </span><span class="kn">import</span> <span class="n">Run</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">statista.descriptors</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">metrics</span>
 
     <span class="n">Parameterpath</span> <span class="o">=</span> <span class="n">Comp</span> <span class="o">+</span> <span class="s2">"/data/lumped/Coello_Lumped2021-03-08_muskingum.txt"</span>

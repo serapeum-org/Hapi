@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://serapeum-org.github.io/Hapi/develop/examples/distributed-model-calib.html">
       
       
-        <link rel="prev" href="../api/rrm-parameters.html">
+        <link rel="prev" href="../api/calibration-distribution.html">
       
       
         <link rel="next" href="distributed-model-run.html">
@@ -799,7 +799,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../api/runs.html" class="md-nav__link">
+      <a href="../api/validated.html" class="md-nav__link">
         
   
   
@@ -967,7 +967,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../api/distrrm.html" class="md-nav__link">
+      <a href="../api/engine-distributed.html" class="md-nav__link">
         
   
   
@@ -1079,7 +1079,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../api/rrm-parameters.html" class="md-nav__link">
+      <a href="../api/calibration-distribution.html" class="md-nav__link">
         
   
   
@@ -1660,7 +1660,7 @@
 <span class="sd">    """</span>
 </code></pre></div>
 - To instantiate the object you need to provide the <code>name</code>, <code>statedate</code>, <code>enddate</code>, and the <code>SpatialResolution</code></p>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">hapi.catchment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catchment</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">hapi.model.catchment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catchment</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">hapi.inputs</span><span class="w"> </span><span class="kn">import</span> <span class="n">FlowNetwork</span><span class="p">,</span> <span class="n">MeteoInputs</span>
 
 <span class="n">start</span> <span class="o">=</span> <span class="s2">"2009-01-01"</span>
@@ -1694,7 +1694,7 @@
 <li>Get the Lumpde conceptual model you want to couple it with the distributed routing module which in our case HBV
     and define the initial condition, and catchment area.</li>
 </ul>
-<p><div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">hapi.rrm.hbv_bergestrom92</span><span class="w"> </span><span class="kn">import</span> <span class="n">HBVBergestrom92</span> <span class="k">as</span> <span class="n">HBV</span>
+<p><div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">hapi.conceptual.hbv_bergestrom92</span><span class="w"> </span><span class="kn">import</span> <span class="n">HBVBergestrom92</span> <span class="k">as</span> <span class="n">HBV</span>
 
 <span class="n">CatchmentArea</span> <span class="o">=</span> <span class="mi">1530</span>
 <span class="n">InitialCond</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">5</span><span class="p">,</span><span class="mi">0</span><span class="p">]</span>
@@ -1715,7 +1715,7 @@
 <li>import the Run object and use the <code>Catchment</code> object as a parameter to the <code>Run</code>
   object, then call the run_distributed method to start the simulation</li>
 </ul>
-<p><div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">hapi.run</span><span class="w"> </span><span class="kn">import</span> <span class="n">Run</span>
+<p><div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">hapi.engine.run</span><span class="w"> </span><span class="kn">import</span> <span class="n">Run</span>
 <span class="n">Run</span><span class="o">.</span><span class="n">run_distributed</span><span class="p">(</span><span class="n">Coello</span><span class="p">)</span>
 </code></pre></div>
 - the result of the simulation is returned, and also assigned to <code>Coello.results</code> as follow</p>
@@ -1777,13 +1777,15 @@
 </ul>
 <p>The keyword arguments are forwarded to
 <code>cleopatra.glyphs.gridded.array_glyph.ArrayGlyph.animate</code>; see its documentation for the full list.
-The plain ones are <code>figsize</code>, <code>interval</code>, <code>cmap</code>, <code>vmin</code>/<code>vmax</code>, <code>title</code> and <code>ticks_spacing</code>.
+The plain ones are <code>figsize</code>, <code>cmap</code>, <code>vmin</code>/<code>vmax</code>, <code>title</code> and <code>ticks_spacing</code>.
 cleopatra 0.30 moved the styling keywords onto typed group objects, so the colour scale is
 <code>color=ColorScaling.linear()</code> (also <code>.power(gamma=...)</code>, <code>.sym_log(...)</code>, <code>.midpoint(at=...)</code>,
-<code>.boundary(bounds=...)</code>), the cell-value labels are
-<code>cells=CellValues(show=True, size=..., background_threshold=...)</code>, and the frame time-stamp is
-<code>frame_label=FrameLabel(location=[...], color=...)</code>. The gauge markers are built by Hapi itself
-from the gauge table you pass as <code>gauges=</code>.</p>
+<code>.boundary(bounds=...)</code>) and the cell-value labels are
+<code>cells=CellValues(show=True, size=..., background_threshold=...)</code>. cleopatra 0.38 then grouped the
+playback options the same way: the frame delay and the frame time-stamp go in
+<code>playback=Animation(interval=..., frame_label=FrameLabel(location=[...], color=...))</code>. Passing
+<code>interval</code> or <code>frame_label</code> directly raises <code>ValueError</code>. The gauge markers are built by Hapi
+itself from the gauge table you pass as <code>gauges=</code>.</p>
 <p><code>option</code> selects the variable to animate:</p>
 <table>
 <thead>
@@ -1833,7 +1835,7 @@ from the gauge table you pass as <code>gauges=</code>.</p>
 </tr>
 </tbody>
 </table>
-<p><div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">cleopatra.glyphs.gridded.array_glyph</span><span class="w"> </span><span class="kn">import</span> <span class="n">FrameLabel</span>
+<p><div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">cleopatra.glyphs.gridded.array_glyph</span><span class="w"> </span><span class="kn">import</span> <span class="n">Animation</span><span class="p">,</span> <span class="n">FrameLabel</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">cleopatra.styling.params</span><span class="w"> </span><span class="kn">import</span> <span class="n">CellValues</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">cleopatra.styling.scaling</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorScaling</span>
 
@@ -1847,11 +1849,10 @@ from the gauge table you pass as <code>gauges=</code>.</p>
     <span class="n">gauges</span><span class="o">=</span><span class="n">Coello</span><span class="o">.</span><span class="n">GaugesTable</span><span class="p">,</span>
     <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">),</span>
     <span class="n">ticks_spacing</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
-    <span class="n">interval</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span>
     <span class="n">cmap</span><span class="o">=</span><span class="s2">"inferno"</span><span class="p">,</span>
     <span class="n">color</span><span class="o">=</span><span class="n">ColorScaling</span><span class="o">.</span><span class="n">linear</span><span class="p">(),</span>
     <span class="n">cells</span><span class="o">=</span><span class="n">CellValues</span><span class="p">(</span><span class="n">show</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
-    <span class="n">frame_label</span><span class="o">=</span><span class="n">FrameLabel</span><span class="p">(</span><span class="n">location</span><span class="o">=</span><span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">]),</span>
+    <span class="n">playback</span><span class="o">=</span><span class="n">Animation</span><span class="p">(</span><span class="n">interval</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">frame_label</span><span class="o">=</span><span class="n">FrameLabel</span><span class="p">(</span><span class="n">location</span><span class="o">=</span><span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">])),</span>
 <span class="p">)</span>
 </code></pre></div>
 <img alt="Animation" src="../img/anim.gif" /></p>
@@ -1914,7 +1915,7 @@ from the gauge table you pass as <code>gauges=</code>.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../api/rrm-parameters.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Parameters">
+          <a href="../api/calibration-distribution.html" class="md-footer__link md-footer__link--prev" aria-label="Previous: Parameters">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>

@@ -804,7 +804,7 @@
   
   
     <li class="md-nav__item">
-      <a href="runs.html" class="md-nav__link">
+      <a href="validated.html" class="md-nav__link">
         
   
   
@@ -988,7 +988,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#hapi.protocols.CatchmentLike" class="md-nav__link">
+  <a href="#hapi.simulation.protocols.CatchmentLike" class="md-nav__link">
     <span class="md-ellipsis">
       
         CatchmentLike
@@ -1016,7 +1016,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#hapi.protocols.SupportsQsim" class="md-nav__link">
+  <a href="#hapi.simulation.protocols.SupportsQsim" class="md-nav__link">
     <span class="md-ellipsis">
       
         SupportsQsim
@@ -1044,7 +1044,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#hapi.protocols.SpatialDistribution" class="md-nav__link">
+  <a href="#hapi.simulation.protocols.SpatialDistribution" class="md-nav__link">
     <span class="md-ellipsis">
       
         SpatialDistribution
@@ -1103,7 +1103,7 @@
   
   
     <li class="md-nav__item">
-      <a href="distrrm.html" class="md-nav__link">
+      <a href="engine-distributed.html" class="md-nav__link">
         
   
   
@@ -1215,7 +1215,7 @@
   
   
     <li class="md-nav__item">
-      <a href="rrm-parameters.html" class="md-nav__link">
+      <a href="calibration-distribution.html" class="md-nav__link">
         
   
   
@@ -1670,7 +1670,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#hapi.protocols.CatchmentLike" class="md-nav__link">
+  <a href="#hapi.simulation.protocols.CatchmentLike" class="md-nav__link">
     <span class="md-ellipsis">
       
         CatchmentLike
@@ -1698,7 +1698,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#hapi.protocols.SupportsQsim" class="md-nav__link">
+  <a href="#hapi.simulation.protocols.SupportsQsim" class="md-nav__link">
     <span class="md-ellipsis">
       
         SupportsQsim
@@ -1726,7 +1726,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#hapi.protocols.SpatialDistribution" class="md-nav__link">
+  <a href="#hapi.simulation.protocols.SpatialDistribution" class="md-nav__link">
     <span class="md-ellipsis">
       
         SpatialDistribution
@@ -1778,13 +1778,13 @@
 <p><code>Run</code> does not import <code>Catchment</code>, and <code>Catchment</code> does not inherit from anything in the run
 layer. What connects them is stated here: the run layer owns the interfaces, and <code>Catchment</code>
 satisfies them structurally.</p>
-<p>That is dependency inversion, and it buys two checkable things. <code>hapi.run</code> and <code>hapi.wrapper</code>
+<p>That is dependency inversion, and it buys two checkable things. <code>hapi.engine.run</code> and <code>hapi.engine.wrapper</code>
 carry no runtime dependency on the concrete class, so the arrow between the modules points the
 other way. And the requirement is checked by mypy, where it used to live in prose in each
 method's docstring — prose does not fail CI.</p>
 <p><code>CatchmentLike</code> is deliberately builder-shaped: its fields really are optional, because a
 half-built catchment is a legitimate state. Narrowing it into a run
-(see <a href="runs.html">Runs</a>) is where the optionality is resolved.</p>
+(see <a href="validated.html">Validated runs</a>) is where the optionality is resolved.</p>
 <h2 id="catchmentlike"><a class="toclink" href="#catchmentlike">CatchmentLike</a><a class="headerlink" href="#catchmentlike" title="Permanent link">#</a></h2>
 
 
@@ -1792,11 +1792,11 @@ half-built catchment is a legitimate state. Narrowing it into a run
 
 
 
-<h3 id="hapi.protocols.CatchmentLike" class="doc doc-heading"><a href="#hapi.protocols.CatchmentLike" class="toclink">
-            <code>hapi.protocols.CatchmentLike</code>
+<h3 id="hapi.simulation.protocols.CatchmentLike" class="doc doc-heading"><a href="#hapi.simulation.protocols.CatchmentLike" class="toclink">
+            <code>hapi.simulation.protocols.CatchmentLike</code>
 
 
-</a><a href="#hapi.protocols.CatchmentLike" class="headerlink" title="Permanent link">#</a></h3>
+</a><a href="#hapi.simulation.protocols.CatchmentLike" class="headerlink" title="Permanent link">#</a></h3>
 
 
     <div class="doc doc-contents first">
@@ -1821,14 +1821,14 @@ is why an entry point narrows before it runs anything, rather than dereferencing
       </thead>
       <tbody>
           <tr class="doc-section-item">
-            <td><code><span title="hapi.protocols.CatchmentLike.period">period</span></code></td>
+            <td><code><span title="hapi.simulation.protocols.CatchmentLike.period">period</span></code></td>
             <td>
-                  <code><a class="autorefs autorefs-internal" title="&lt;code&gt;hapi.period.SimulationPeriod&lt;/code&gt;
+                  <code><a class="autorefs autorefs-internal" title="&lt;code&gt;hapi.core.period.SimulationPeriod&lt;/code&gt;
 
 
   &lt;span class=&quot;doc doc-labels&quot;&gt;
       &lt;small class=&quot;doc doc-label doc-label-dataclass&quot;&gt;&lt;code&gt;dataclass&lt;/code&gt;&lt;/small&gt;
-  &lt;/span&gt;" href="period.html#hapi.period.SimulationPeriod">SimulationPeriod</a></code>
+  &lt;/span&gt;" href="period.html#hapi.core.period.SimulationPeriod">SimulationPeriod</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1837,7 +1837,7 @@ is why an entry point narrows before it runs anything, rather than dereferencing
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><span title="hapi.protocols.CatchmentLike.meteo">meteo</span></code></td>
+            <td><code><span title="hapi.simulation.protocols.CatchmentLike.meteo">meteo</span></code></td>
             <td>
                   <code><a class="autorefs autorefs-internal" title="&lt;code&gt;hapi.inputs.MeteoInputs&lt;/code&gt;
 
@@ -1853,7 +1853,7 @@ is why an entry point narrows before it runs anything, rather than dereferencing
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><span title="hapi.protocols.CatchmentLike.flow_network">flow_network</span></code></td>
+            <td><code><span title="hapi.simulation.protocols.CatchmentLike.flow_network">flow_network</span></code></td>
             <td>
                   <code><a class="autorefs autorefs-internal" title="&lt;code&gt;hapi.inputs.FlowNetwork&lt;/code&gt;
 
@@ -1869,7 +1869,7 @@ is why an entry point narrows before it runs anything, rather than dereferencing
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><span title="hapi.protocols.CatchmentLike.parameters">parameters</span></code></td>
+            <td><code><span title="hapi.simulation.protocols.CatchmentLike.parameters">parameters</span></code></td>
             <td>
                   <code><a class="autorefs autorefs-internal" title="&lt;code&gt;hapi.conceptual.ParameterSet&lt;/code&gt;
 
@@ -1885,7 +1885,7 @@ is why an entry point narrows before it runs anything, rather than dereferencing
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><span title="hapi.protocols.CatchmentLike.model_setup">model_setup</span></code></td>
+            <td><code><span title="hapi.simulation.protocols.CatchmentLike.model_setup">model_setup</span></code></td>
             <td>
                   <code><a class="autorefs autorefs-internal" title="&lt;code&gt;hapi.conceptual.ConceptualModelSetup&lt;/code&gt;
 
@@ -1901,7 +1901,7 @@ is why an entry point narrows before it runs anything, rather than dereferencing
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><span title="hapi.protocols.CatchmentLike.data">data</span></code></td>
+            <td><code><span title="hapi.simulation.protocols.CatchmentLike.data">data</span></code></td>
             <td>
                   <code><span title="numpy.ndarray">ndarray</span> | None</code>
             </td>
@@ -1912,7 +1912,7 @@ is why an entry point narrows before it runs anything, rather than dereferencing
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><span title="hapi.protocols.CatchmentLike.river_geometry">river_geometry</span></code></td>
+            <td><code><span title="hapi.simulation.protocols.CatchmentLike.river_geometry">river_geometry</span></code></td>
             <td>
                   <code><span title="hapi.inputs.RiverGeometry">RiverGeometry</span> | None</code>
             </td>
@@ -1923,7 +1923,7 @@ is why an entry point narrows before it runs anything, rather than dereferencing
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><span title="hapi.protocols.CatchmentLike.flow_path_length_arr">flow_path_length_arr</span></code></td>
+            <td><code><span title="hapi.simulation.protocols.CatchmentLike.flow_path_length_arr">flow_path_length_arr</span></code></td>
             <td>
                   <code><span title="numpy.ndarray">ndarray</span> | None</code>
             </td>
@@ -1934,7 +1934,7 @@ is why an entry point narrows before it runs anything, rather than dereferencing
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><span title="hapi.protocols.CatchmentLike.routing_method">routing_method</span></code></td>
+            <td><code><span title="hapi.simulation.protocols.CatchmentLike.routing_method">routing_method</span></code></td>
             <td>
                   <code><span title="str">str</span></code>
             </td>
@@ -1945,14 +1945,14 @@ is why an entry point narrows before it runs anything, rather than dereferencing
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><span title="hapi.protocols.CatchmentLike.results">results</span></code></td>
+            <td><code><span title="hapi.simulation.protocols.CatchmentLike.results">results</span></code></td>
             <td>
-                  <code><a class="autorefs autorefs-internal" title="&lt;code&gt;hapi.results.SimulationResults&lt;/code&gt;
+                  <code><a class="autorefs autorefs-internal" title="&lt;code&gt;hapi.simulation.results.SimulationResults&lt;/code&gt;
 
 
   &lt;span class=&quot;doc doc-labels&quot;&gt;
       &lt;small class=&quot;doc doc-label doc-label-dataclass&quot;&gt;&lt;code&gt;dataclass&lt;/code&gt;&lt;/small&gt;
-  &lt;/span&gt;" href="results.html#hapi.results.SimulationResults">SimulationResults</a> | None</code>
+  &lt;/span&gt;" href="results.html#hapi.simulation.results.SimulationResults">SimulationResults</a> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -1971,7 +1971,7 @@ is why an entry point narrows before it runs anything, rather than dereferencing
 
 
               <details class="mkdocstrings-source">
-                <summary>Source code in <code>src/hapi/protocols.py</code></summary>
+                <summary>Source code in <code>src/hapi/simulation/protocols.py</code></summary>
                 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">35</span>
 <span class="normal">36</span>
 <span class="normal">37</span>
@@ -2051,16 +2051,16 @@ is why an entry point narrows before it runs anything, rather than dereferencing
 
 
 
-<h3 id="hapi.protocols.SupportsQsim" class="doc doc-heading"><a href="#hapi.protocols.SupportsQsim" class="toclink">
-            <code>hapi.protocols.SupportsQsim</code>
+<h3 id="hapi.simulation.protocols.SupportsQsim" class="doc doc-heading"><a href="#hapi.simulation.protocols.SupportsQsim" class="toclink">
+            <code>hapi.simulation.protocols.SupportsQsim</code>
 
 
-</a><a href="#hapi.protocols.SupportsQsim" class="headerlink" title="Permanent link">#</a></h3>
+</a><a href="#hapi.simulation.protocols.SupportsQsim" class="headerlink" title="Permanent link">#</a></h3>
 
 
     <div class="doc doc-contents first">
             <p class="doc doc-class-bases">
-              Bases: <code><a class="autorefs autorefs-internal" title="&lt;code&gt;hapi.protocols.CatchmentLike&lt;/code&gt;" href="#hapi.protocols.CatchmentLike">CatchmentLike</a></code>, <code><span title="typing.Protocol">Protocol</span></code></p>
+              Bases: <code><a class="autorefs autorefs-internal" title="&lt;code&gt;hapi.simulation.protocols.CatchmentLike&lt;/code&gt;" href="#hapi.simulation.protocols.CatchmentLike">CatchmentLike</a></code>, <code><span title="typing.Protocol">Protocol</span></code></p>
 
 
 
@@ -2078,7 +2078,7 @@ is why an entry point narrows before it runs anything, rather than dereferencing
       </thead>
       <tbody>
           <tr class="doc-section-item">
-            <td><code><span title="hapi.protocols.SupportsQsim.Qsim">Qsim</span></code></td>
+            <td><code><span title="hapi.simulation.protocols.SupportsQsim.Qsim">Qsim</span></code></td>
             <td>
                   <code><span title="typing.Any">Any</span></code>
             </td>
@@ -2099,7 +2099,7 @@ is why an entry point narrows before it runs anything, rather than dereferencing
 
 
               <details class="mkdocstrings-source">
-                <summary>Source code in <code>src/hapi/protocols.py</code></summary>
+                <summary>Source code in <code>src/hapi/simulation/protocols.py</code></summary>
                 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">66</span>
 <span class="normal">67</span>
 <span class="normal">68</span>
@@ -2137,11 +2137,11 @@ is why an entry point narrows before it runs anything, rather than dereferencing
 
 
 
-<h3 id="hapi.protocols.SpatialDistribution" class="doc doc-heading"><a href="#hapi.protocols.SpatialDistribution" class="toclink">
-            <code>hapi.protocols.SpatialDistribution</code>
+<h3 id="hapi.simulation.protocols.SpatialDistribution" class="doc doc-heading"><a href="#hapi.simulation.protocols.SpatialDistribution" class="toclink">
+            <code>hapi.simulation.protocols.SpatialDistribution</code>
 
 
-</a><a href="#hapi.protocols.SpatialDistribution" class="headerlink" title="Permanent link">#</a></h3>
+</a><a href="#hapi.simulation.protocols.SpatialDistribution" class="headerlink" title="Permanent link">#</a></h3>
 
 
     <div class="doc doc-contents first">
@@ -2153,7 +2153,7 @@ is why an entry point narrows before it runs anything, rather than dereferencing
         <p>What a calibration needs of the thing that maps a flat vector onto the model's grid.</p>
 <p>The optimiser searches over a flat vector; the model runs on a <code>(rows, cols, n)</code> array. A
 spatial-distribution object is what converts one into the other, and
-:class:<code>hapi.rrm.parameters.Parameters</code> is the implementation that ships here.</p>
+:class:<code>hapi.calibration.distribution.Parameters</code> is the implementation that ships here.</p>
 <p>The calibration entry points used to type this argument <code>Callable[..., Any]</code>, which was
 doubly wrong: a calibration never calls it, and what it actually does is read four members
 off it. So the annotation described a function while the code used an object, and mypy had
@@ -2171,7 +2171,7 @@ nothing to check the four accesses against.</p>
       </thead>
       <tbody>
           <tr class="doc-section-item">
-            <td><code><span title="hapi.protocols.SpatialDistribution.Function">Function</span></code></td>
+            <td><code><span title="hapi.simulation.protocols.SpatialDistribution.Function">Function</span></code></td>
             <td>
                   <code><span title="collections.abc.Callable">Callable</span>[..., <span title="typing.Any">Any</span>]</code>
             </td>
@@ -2185,7 +2185,7 @@ may pass <code>kub</code> / <code>klb</code> too, hence the open signature.</p>
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><span title="hapi.protocols.SpatialDistribution.Par3d">Par3d</span></code></td>
+            <td><code><span title="hapi.simulation.protocols.SpatialDistribution.Par3d">Par3d</span></code></td>
             <td>
                   <code><span title="numpy.ndarray">ndarray</span></code>
             </td>
@@ -2197,7 +2197,7 @@ each call, so the two are a pair: calling <code>Function</code> is what makes th
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><span title="hapi.protocols.SpatialDistribution.no_parameters">no_parameters</span></code></td>
+            <td><code><span title="hapi.simulation.protocols.SpatialDistribution.no_parameters">no_parameters</span></code></td>
             <td>
                   <code><span title="int">int</span></code>
             </td>
@@ -2209,7 +2209,7 @@ vector when the constraints are built.</p>
             </td>
           </tr>
           <tr class="doc-section-item">
-            <td><code><span title="hapi.protocols.SpatialDistribution.no_elem">no_elem</span></code></td>
+            <td><code><span title="hapi.simulation.protocols.SpatialDistribution.no_elem">no_elem</span></code></td>
             <td>
                   <code><span title="int">int</span></code>
             </td>
@@ -2230,7 +2230,7 @@ vector when the constraints are built.</p>
 
 
               <details class="mkdocstrings-source">
-                <summary>Source code in <code>src/hapi/protocols.py</code></summary>
+                <summary>Source code in <code>src/hapi/simulation/protocols.py</code></summary>
                 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 76</span>
 <span class="normal"> 77</span>
 <span class="normal"> 78</span>
@@ -2263,7 +2263,7 @@ vector when the constraints are built.</p>
 
 <span class="sd">    The optimiser searches over a flat vector; the model runs on a `(rows, cols, n)` array. A</span>
 <span class="sd">    spatial-distribution object is what converts one into the other, and</span>
-<span class="sd">    :class:`hapi.rrm.parameters.Parameters` is the implementation that ships here.</span>
+<span class="sd">    :class:`hapi.calibration.distribution.Parameters` is the implementation that ships here.</span>
 
 <span class="sd">    The calibration entry points used to type this argument `Callable[..., Any]`, which was</span>
 <span class="sd">    doubly wrong: a calibration never calls it, and what it actually does is read four members</span>

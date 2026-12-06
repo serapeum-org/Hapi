@@ -16,7 +16,7 @@
         <link rel="prev" href="hbv-bergestrom92.html">
       
       
-        <link rel="next" href="rrm-parameters.html">
+        <link rel="next" href="calibration-distribution.html">
       
       
         
@@ -804,7 +804,7 @@
   
   
     <li class="md-nav__item">
-      <a href="runs.html" class="md-nav__link">
+      <a href="validated.html" class="md-nav__link">
         
   
   
@@ -972,7 +972,7 @@
   
   
     <li class="md-nav__item">
-      <a href="distrrm.html" class="md-nav__link">
+      <a href="engine-distributed.html" class="md-nav__link">
         
   
   
@@ -1128,7 +1128,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#hapi.rrm.hbv_lake.HBVLake" class="md-nav__link">
+  <a href="#hapi.conceptual.hbv_lake.HBVLake" class="md-nav__link">
     <span class="md-ellipsis">
       
         HBVLake
@@ -1140,7 +1140,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#hapi.rrm.hbv_lake.HBVLake.calculate_max_bas" class="md-nav__link">
+  <a href="#hapi.conceptual.hbv_lake.HBVLake.calculate_max_bas" class="md-nav__link">
     <span class="md-ellipsis">
       
         calculate_max_bas
@@ -1151,7 +1151,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#hapi.rrm.hbv_lake.HBVLake.routing_maxbas" class="md-nav__link">
+  <a href="#hapi.conceptual.hbv_lake.HBVLake.routing_maxbas" class="md-nav__link">
     <span class="md-ellipsis">
       
         routing_maxbas
@@ -1162,7 +1162,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#hapi.rrm.hbv_lake.HBVLake.simulate" class="md-nav__link">
+  <a href="#hapi.conceptual.hbv_lake.HBVLake.simulate" class="md-nav__link">
     <span class="md-ellipsis">
       
         simulate
@@ -1198,7 +1198,7 @@
   
   
     <li class="md-nav__item">
-      <a href="rrm-parameters.html" class="md-nav__link">
+      <a href="calibration-distribution.html" class="md-nav__link">
         
   
   
@@ -1653,7 +1653,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#hapi.rrm.hbv_lake.HBVLake" class="md-nav__link">
+  <a href="#hapi.conceptual.hbv_lake.HBVLake" class="md-nav__link">
     <span class="md-ellipsis">
       
         HBVLake
@@ -1665,7 +1665,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#hapi.rrm.hbv_lake.HBVLake.calculate_max_bas" class="md-nav__link">
+  <a href="#hapi.conceptual.hbv_lake.HBVLake.calculate_max_bas" class="md-nav__link">
     <span class="md-ellipsis">
       
         calculate_max_bas
@@ -1676,7 +1676,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#hapi.rrm.hbv_lake.HBVLake.routing_maxbas" class="md-nav__link">
+  <a href="#hapi.conceptual.hbv_lake.HBVLake.routing_maxbas" class="md-nav__link">
     <span class="md-ellipsis">
       
         routing_maxbas
@@ -1687,7 +1687,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#hapi.rrm.hbv_lake.HBVLake.simulate" class="md-nav__link">
+  <a href="#hapi.conceptual.hbv_lake.HBVLake.simulate" class="md-nav__link">
     <span class="md-ellipsis">
       
         simulate
@@ -1748,16 +1748,16 @@
 
 
 
-<h3 id="hapi.rrm.hbv_lake.HBVLake" class="doc doc-heading"><a href="#hapi.rrm.hbv_lake.HBVLake" class="toclink">
-            <code>hapi.rrm.hbv_lake.HBVLake</code>
+<h3 id="hapi.conceptual.hbv_lake.HBVLake" class="doc doc-heading"><a href="#hapi.conceptual.hbv_lake.HBVLake" class="toclink">
+            <code>hapi.conceptual.hbv_lake.HBVLake</code>
 
 
-</a><a href="#hapi.rrm.hbv_lake.HBVLake" class="headerlink" title="Permanent link">#</a></h3>
+</a><a href="#hapi.conceptual.hbv_lake.HBVLake" class="headerlink" title="Permanent link">#</a></h3>
 
 
     <div class="doc doc-contents first">
             <p class="doc doc-class-bases">
-              Bases: <code><span title="hapi.rrm.base_model.BaseConceptualModel">BaseConceptualModel</span></code></p>
+              Bases: <code><span title="hapi.conceptual.base.BaseConceptualModel">BaseConceptualModel</span></code></p>
 
 
 
@@ -1780,7 +1780,7 @@ supplied rating curve.</p>
 
 <p><span class="doc-section-title">Examples:</span></p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">hapi.rrm.hbv_lake</span><span class="w"> </span><span class="kn">import</span> <span class="n">HBVLake</span><span class="p">,</span> <span class="n">DEF_ST</span><span class="p">,</span> <span class="n">DEF_q0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">hapi.conceptual.hbv_lake</span><span class="w"> </span><span class="kn">import</span> <span class="n">HBVLake</span><span class="p">,</span> <span class="n">DEF_ST</span><span class="p">,</span> <span class="n">DEF_q0</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">HBVLake</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">n</span> <span class="o">=</span> <span class="mi">10</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">prec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">5.0</span><span class="p">]</span> <span class="o">*</span> <span class="n">n</span><span class="p">)</span>
@@ -1809,7 +1809,7 @@ supplied rating curve.</p>
 
 
               <details class="mkdocstrings-source">
-                <summary>Source code in <code>src/hapi/rrm/hbv_lake.py</code></summary>
+                <summary>Source code in <code>src/hapi/conceptual/hbv_lake.py</code></summary>
                 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 32</span>
 <span class="normal"> 33</span>
 <span class="normal"> 34</span>
@@ -2692,7 +2692,7 @@ supplied rating curve.</p>
 
 <span class="sd">    Examples:</span>
 <span class="sd">        &gt;&gt;&gt; import numpy as np</span>
-<span class="sd">        &gt;&gt;&gt; from hapi.rrm.hbv_lake import HBVLake, DEF_ST, DEF_q0</span>
+<span class="sd">        &gt;&gt;&gt; from hapi.conceptual.hbv_lake import HBVLake, DEF_ST, DEF_q0</span>
 <span class="sd">        &gt;&gt;&gt; model = HBVLake()</span>
 <span class="sd">        &gt;&gt;&gt; n = 10</span>
 <span class="sd">        &gt;&gt;&gt; prec = np.array([5.0] * n)</span>
@@ -3349,7 +3349,7 @@ supplied rating curve.</p>
 
 <span class="sd">        Examples:</span>
 <span class="sd">            &gt;&gt;&gt; import numpy as np</span>
-<span class="sd">            &gt;&gt;&gt; from hapi.rrm.hbv_lake import HBVLake, DEF_ST</span>
+<span class="sd">            &gt;&gt;&gt; from hapi.conceptual.hbv_lake import HBVLake, DEF_ST</span>
 <span class="sd">            &gt;&gt;&gt; model = HBVLake()</span>
 <span class="sd">            &gt;&gt;&gt; par = [200, 2.0, 0.01, 0.6, 0.5, 0.01, 0.05,</span>
 <span class="sd">            ...        1.0, 1.0, 1.0, 1.0]</span>
@@ -3494,7 +3494,7 @@ supplied rating curve.</p>
 
 <span class="sd">        Examples:</span>
 <span class="sd">            &gt;&gt;&gt; import numpy as np</span>
-<span class="sd">            &gt;&gt;&gt; from hapi.rrm.hbv_lake import HBVLake, DEF_ST, DEF_q0</span>
+<span class="sd">            &gt;&gt;&gt; from hapi.conceptual.hbv_lake import HBVLake, DEF_ST, DEF_q0</span>
 <span class="sd">            &gt;&gt;&gt; model = HBVLake()</span>
 <span class="sd">            &gt;&gt;&gt; n = 5</span>
 <span class="sd">            &gt;&gt;&gt; prec = np.array([4.0] * n)</span>
@@ -3553,14 +3553,14 @@ supplied rating curve.</p>
 <div class="doc doc-object doc-function">
 
 
-<h4 id="hapi.rrm.hbv_lake.HBVLake.calculate_max_bas" class="doc doc-heading"><a href="#hapi.rrm.hbv_lake.HBVLake.calculate_max_bas" class="toclink">
+<h4 id="hapi.conceptual.hbv_lake.HBVLake.calculate_max_bas" class="doc doc-heading"><a href="#hapi.conceptual.hbv_lake.HBVLake.calculate_max_bas" class="toclink">
             <code class="highlight language-python"><span class="n">calculate_max_bas</span><span class="p">(</span><span class="n">maxbas</span><span class="p">)</span></code>
 
   <span class="doc doc-labels">
       <small class="doc doc-label doc-label-staticmethod"><code>staticmethod</code></small>
   </span>
 
-</a><a href="#hapi.rrm.hbv_lake.HBVLake.calculate_max_bas" class="headerlink" title="Permanent link">#</a></h4>
+</a><a href="#hapi.conceptual.hbv_lake.HBVLake.calculate_max_bas" class="headerlink" title="Permanent link">#</a></h4>
 
 
     <div class="doc doc-contents ">
@@ -3639,7 +3639,7 @@ duration.  Can be a non-integer value.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>src/hapi/rrm/hbv_lake.py</code></summary>
+              <summary>Source code in <code>src/hapi/conceptual/hbv_lake.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">518</span>
 <span class="normal">519</span>
 <span class="normal">520</span>
@@ -3835,10 +3835,10 @@ duration.  Can be a non-integer value.</p>
 <div class="doc doc-object doc-function">
 
 
-<h4 id="hapi.rrm.hbv_lake.HBVLake.routing_maxbas" class="doc doc-heading"><a href="#hapi.rrm.hbv_lake.HBVLake.routing_maxbas" class="toclink">
+<h4 id="hapi.conceptual.hbv_lake.HBVLake.routing_maxbas" class="doc doc-heading"><a href="#hapi.conceptual.hbv_lake.HBVLake.routing_maxbas" class="toclink">
             <code class="highlight language-python"><span class="n">routing_maxbas</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">maxbas</span><span class="p">)</span></code>
 
-</a><a href="#hapi.rrm.hbv_lake.HBVLake.routing_maxbas" class="headerlink" title="Permanent link">#</a></h4>
+</a><a href="#hapi.conceptual.hbv_lake.HBVLake.routing_maxbas" class="headerlink" title="Permanent link">#</a></h4>
 
 
     <div class="doc doc-contents ">
@@ -3932,7 +3932,7 @@ duration.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>src/hapi/rrm/hbv_lake.py</code></summary>
+              <summary>Source code in <code>src/hapi/conceptual/hbv_lake.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">610</span>
 <span class="normal">611</span>
 <span class="normal">612</span>
@@ -4068,10 +4068,10 @@ duration.</p>
 <div class="doc doc-object doc-function">
 
 
-<h4 id="hapi.rrm.hbv_lake.HBVLake.simulate" class="doc doc-heading"><a href="#hapi.rrm.hbv_lake.HBVLake.simulate" class="toclink">
+<h4 id="hapi.conceptual.hbv_lake.HBVLake.simulate" class="doc doc-heading"><a href="#hapi.conceptual.hbv_lake.HBVLake.simulate" class="toclink">
             <code class="highlight language-python"><span class="n">simulate</span><span class="p">(</span><span class="n">avg_prec</span><span class="p">,</span> <span class="n">temp</span><span class="p">,</span> <span class="n">et</span><span class="p">,</span> <span class="n">par</span><span class="p">,</span> <span class="n">p2</span><span class="p">,</span> <span class="n">curve</span><span class="p">,</span> <span class="n">q_0</span><span class="o">=</span><span class="n">DEF_q0</span><span class="p">,</span> <span class="n">init_st</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">ll_temp</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">lake_sim</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
 
-</a><a href="#hapi.rrm.hbv_lake.HBVLake.simulate" class="headerlink" title="Permanent link">#</a></h4>
+</a><a href="#hapi.conceptual.hbv_lake.HBVLake.simulate" class="headerlink" title="Permanent link">#</a></h4>
 
 
     <div class="doc doc-contents ">
@@ -4211,7 +4211,7 @@ column 0 is discharge [m3/s] and column 1 is storage
               </div>
             </td>
             <td>
-                  <code><span title="hapi.rrm.hbv_lake.DEF_q0">DEF_q0</span></code>
+                  <code><span title="hapi.conceptual.hbv_lake.DEF_q0">DEF_q0</span></code>
             </td>
           </tr>
           <tr class="doc-section-item">
@@ -4300,7 +4300,7 @@ interface compatibility.</p>
 
 <p><span class="doc-section-title">Examples:</span></p>
     <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">hapi.rrm.hbv_lake</span><span class="w"> </span><span class="kn">import</span> <span class="n">HBVLake</span><span class="p">,</span> <span class="n">DEF_ST</span><span class="p">,</span> <span class="n">DEF_q0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">hapi.conceptual.hbv_lake</span><span class="w"> </span><span class="kn">import</span> <span class="n">HBVLake</span><span class="p">,</span> <span class="n">DEF_ST</span><span class="p">,</span> <span class="n">DEF_q0</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">HBVLake</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">n</span> <span class="o">=</span> <span class="mi">5</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">prec</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">4.0</span><span class="p">]</span> <span class="o">*</span> <span class="n">n</span><span class="p">)</span>
@@ -4325,7 +4325,7 @@ interface compatibility.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>src/hapi/rrm/hbv_lake.py</code></summary>
+              <summary>Source code in <code>src/hapi/conceptual/hbv_lake.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">800</span>
 <span class="normal">801</span>
 <span class="normal">802</span>
@@ -4474,7 +4474,7 @@ interface compatibility.</p>
 
 <span class="sd">    Examples:</span>
 <span class="sd">        &gt;&gt;&gt; import numpy as np</span>
-<span class="sd">        &gt;&gt;&gt; from hapi.rrm.hbv_lake import HBVLake, DEF_ST, DEF_q0</span>
+<span class="sd">        &gt;&gt;&gt; from hapi.conceptual.hbv_lake import HBVLake, DEF_ST, DEF_q0</span>
 <span class="sd">        &gt;&gt;&gt; model = HBVLake()</span>
 <span class="sd">        &gt;&gt;&gt; n = 5</span>
 <span class="sd">        &gt;&gt;&gt; prec = np.array([4.0] * n)</span>
@@ -4583,7 +4583,7 @@ interface compatibility.</p>
         
         
           
-          <a href="rrm-parameters.html" class="md-footer__link md-footer__link--next" aria-label="Next: Parameters">
+          <a href="calibration-distribution.html" class="md-footer__link md-footer__link--next" aria-label="Next: Parameters">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
