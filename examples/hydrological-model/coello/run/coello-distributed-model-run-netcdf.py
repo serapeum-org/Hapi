@@ -1,7 +1,7 @@
 """Distributed Muskingum model driven from a single combined NetCDF, built from YAML.
 
 Standalone version of the workflow behind
-`tests/rrm/catchment/test_e2e_coello_from_netcdf.py::TestMuskingumPipeline::
+`tests/engine/test_e2e_coello_from_netcdf.py::TestMuskingumPipeline::
 test_the_drivers_come_from_the_file_and_cover_the_model`: one `MeteoInputs.from_netcdf` call
 replaces the three raster-folder reads, so the model touches no meteorological raster at all.
 `meteo.nc` packs the rainfall, temperature and evapotranspiration folders bundled under

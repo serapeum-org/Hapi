@@ -28,7 +28,7 @@ against an author.
 
 Out of scope, each because the schema carries no field that reaches it:
 
-- Lake-aware runs (`hapi.model.catchment.Lake`) and the flood model (`Run.run_flood`), which need
+- Lake-aware runs (`hapi.model.lake.Lake`) and the flood model (`Run.run_flood`), which need
   a lake record and a river geometry respectively -- so `read_river_geometry` is unreachable.
 - `read_flow_path_length`, and with it `route_maxbas_by_path_length`, which scales each cell's MAXBAS by its
   distance to the outlet.

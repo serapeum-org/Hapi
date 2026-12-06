@@ -84,7 +84,7 @@ class Lake:
         CSV file.
 
         Args:
-            path (str): Path to the meteorological data CSV file.
+            path: Path to the meteorological data CSV file, as a `str` or a `Path`.
                 Columns must be in the order [date, rainfall, ET,
                 temperature, long-term average temperature]. The lake
                 wrappers read that fourth driver as column 3.

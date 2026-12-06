@@ -201,7 +201,7 @@ class TestTheRouterRecordsTheRoutingItApplied:
 
         Test scenario:
             The labelling used to sit in `Wrapper`, one layer above the router. Driving
-            `DistributedRRM` directly -- the pattern `docs/api/distrrm.md` documents --
+            `DistributedRRM` directly -- the pattern `docs/api/engine-distributed.md` documents --
             then produced MAXBAS-routed arrays still labelled `UNROUTED`, so every consumer
             that asks the arrays what happened to them got the wrong answer.
         """

@@ -10,8 +10,8 @@ a builder, so its inputs really are `X | None` until the matching `read_*` call 
 entry point accepts one of these and immediately narrows it with
 :meth:`~hapi.simulation.validated.DistributedRun.from_model`, which is where the optionality is resolved and
 every cross-input check happens. Past that seam the engines see
-:class:`~hapi.simulation.validated.DistributedRun` or :class:`~hapi.simulation.validated.LumpedRun`, whose fields are not
-optional at all.
+:class:`~hapi.simulation.validated.DistributedRun` or
+:class:`~hapi.simulation.validated.LumpedRun`, whose fields are not optional at all.
 
 So there are two types on purpose, and the split is the point: this one describes what a caller
 can hand over, the run types describe what an engine is allowed to receive. `Catchment`

@@ -1,4 +1,4 @@
-"""Hapi.rrm.parameters module.
+"""Spatial distribution of the calibration parameters.
 
 This module contains functions responsible for distributing parameters
 spatially (totally distributed, totally distributed with some parameters

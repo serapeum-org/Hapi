@@ -194,7 +194,7 @@ class DistributedRRM:
         `results.save` and `results.animate` read `q_total`, `quz_routed` and
         `qlz_translated` for their discharge options. This used to live on `Wrapper`, which
         meant the routing kind was recorded by the layer *above* the router: a caller
-        driving `DistributedRRM` directly -- the pattern `docs/api/distrrm.md` documents --
+        driving `DistributedRRM` directly -- the pattern `docs/api/engine-distributed.md` documents --
         got MAXBAS-routed arrays still labelled `RoutingKind.UNROUTED`, and
         `outlet_shortcut_valid` then answered for a scheme that had not run. The routing is
         meant to be a property of the arrays, so the method that applies it is what records
