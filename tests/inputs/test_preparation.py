@@ -18,8 +18,15 @@ from hapi.inputs.rasters import _infer_date_format
 PARAMETER_EPSG = 32618
 PARAMETER_CELL_SIZE = 5_000.0
 PARAMETER_MARGIN = 10_000.0
-# Added to the border ring so an unmasked read is far from the in-basin value.
+# Separates the two parameter sets so a bound says which directory it came from:
+# `max/` rasters are built around this offset, `min/` rasters around zero. In the older
+# single-set fixture it is instead added to the border ring, to put an unmasked read far
+# from the in-basin value.
 PARAMETER_OUTSIDE_OFFSET = 1_000
+# Second in-basin value, offset from the one the bound's column must report, so `min` and
+# `max` differ inside the mask and each assertion pins its own statistic. Small enough to
+# stay clear of the +/-1 border ring, large enough to exceed assert_allclose's default rtol.
+PARAMETER_SPREAD = 0.5
 
 
 def test_prepare_inputs(
@@ -102,13 +109,26 @@ def max_min_parameter_set(tmp_path, coello_basin, monkeypatch) -> None:
     """Write synthetic `max/` and `min/` HBV parameter sets over the Coello basin.
 
     `extract_parameters_boundaries` reads two directories of 18 rasters and reports one
-    statistic from each, so the two sets must be distinguishable: a `max` raster holds
-    `PARAMETER_OUTSIDE_OFFSET + position` over the basin and a `min` raster holds
-    `position`. A bound read back therefore says which directory it came from, which is
-    what catches the two loops being wired to the same one.
+    statistic from each, so each raster is built to discriminate all three ways the reader
+    can be wrong:
 
-    Each raster also carries a different value in a border ring the basin cannot reach, so
-    an unmasked read reports the ring value instead of the basin value.
+    - **Wrong directory.** The `max/` set is built around `PARAMETER_OUTSIDE_OFFSET` and
+      the `min/` set around zero, so a bound says which directory it came from. This is
+      what catches both loops being wired to the same one.
+    - **Wrong statistic column.** Inside the basin each raster carries two values, one
+      `PARAMETER_SPREAD` from the other, on alternating rows: the value the bound's column
+      must report (the maximum in `max/`, the minimum in `min/`) and one on the far side.
+      So `min != max` inside the mask and reading the other column fails.
+    - **No mask.** A border ring the basin cannot reach sits beyond the reported value --
+      above it in `max/`, below it in `min/` -- so an unmasked read reports the ring.
+
+    The two in-basin values are laid out as contiguous top/bottom halves, not alternating
+    rows. `extract_parameters_boundaries` reads `stats()` at its default `approx_ok=True`,
+    so GDAL computes approximate statistics from a decimated sample of the band -- which
+    aliases a row-parity pattern and reports `min == max`, making the whole raster
+    non-discriminating. Measured on this grid: parity gives `min=1001.00 max=1001.00` at
+    `approx_ok=True` (and `min=1000.50` only at `approx_ok=False`), while the halves give
+    `min=1000.50 max=1001.00` either way.
 
     Args:
         tmp_path: Pytest temporary directory.
@@ -124,15 +144,15 @@ def max_min_parameter_set(tmp_path, coello_basin, monkeypatch) -> None:
         directory = tmp_path / bound
         directory.mkdir()
         for position, name in enumerate(PARAMETERS_LIST, start=1):
-            inside = offset + position
-            # The ring sits on the far side of the statistic being read -- above the
-            # basin value in `max/`, below it in `min/` -- so an unmasked read reports
-            # the ring rather than the basin. A ring above the value in both sets would
-            # leave the `lb` assertion blind to a dropped mask, since the minimum over
-            # the whole raster would still be the basin value.
-            ring_value = inside + 1 if bound == "max" else inside - 1
+            reported = offset + position
+            if bound == "max":
+                other, ring_value = reported - PARAMETER_SPREAD, reported + 1
+            else:
+                other, ring_value = reported + PARAMETER_SPREAD, reported - 1
             array = np.full((rows, cols), float(ring_value), dtype=np.float32)
-            array[ring:-ring, ring:-ring] = float(inside)
+            array[ring:-ring, ring:-ring] = float(other)
+            half = ring + (rows - 2 * ring) // 2
+            array[ring:half, ring:-ring] = float(reported)
             Dataset.from_array(
                 array,
                 geo_ref=GeoReference(
