@@ -2830,7 +2830,7 @@ and hydrologic response units (HRUs).</p>
 
 <span class="sd">        Note:</span>
 <span class="sd">            Cells outside the catchment are identified by pyramids via</span>
-<span class="sd">            `read_array(masked=True)` and stored as `NaN` in</span>
+<span class="sd">            `io.read_array(masked=True)` and stored as `NaN` in</span>
 <span class="sd">            :attr:`raster_array`, which is promoted to floating point so it can hold</span>
 <span class="sd">            them. `no_elem`, `celli`/`cellj` and the width of :attr:`Par2d` all</span>
 <span class="sd">            derive from that mask, so the parameter vector length follows the raster's</span>
@@ -2951,7 +2951,7 @@ and hydrologic response units (HRUs).</p>
         <span class="c1"># also honours the band's GDAL mask band. Filling with NaN keeps the</span>
         <span class="c1"># float-array-with-NaN contract the rest of this class relies on.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">raster_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">filled</span><span class="p">(</span>
-            <span class="n">raster</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">masked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+            <span class="n">raster</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">masked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
         <span class="p">)</span>
         <span class="c1"># get the shape of the raster</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">rows</span> <span class="o">=</span> <span class="n">raster</span><span class="o">.</span><span class="n">rows</span>
@@ -2982,7 +2982,7 @@ and hydrologic response units (HRUs).</p>
             <span class="bp">self</span><span class="o">.</span><span class="n">no_elem</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># Count the cells the pyramids mask left intact (see</span>
-            <span class="c1"># FlowNetwork.no_elem for why not Dataset.count_domain_cells).</span>
+            <span class="c1"># FlowNetwork.no_elem for why not Dataset.analysis.count_domain_cells).</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">no_elem</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">raster_array</span><span class="p">)))</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">no_parameters</span> <span class="o">=</span> <span class="n">no_parameters</span>
@@ -3380,7 +3380,7 @@ and hydrologic response units (HRUs).</p>
 <span class="sd">                (e.g., after cropping with a polygon).</span>
 <span class="sd">        """</span>
         <span class="c1"># Use DEM raster information to run all loops</span>
-        <span class="n">dem_a</span> <span class="o">=</span> <span class="n">dem</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">dem_a</span> <span class="o">=</span> <span class="n">dem</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
         <span class="n">no_val</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">dem</span><span class="o">.</span><span class="n">no_data_value</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
         <span class="n">rows</span> <span class="o">=</span> <span class="n">dem</span><span class="o">.</span><span class="n">rows</span>
         <span class="n">cols</span> <span class="o">=</span> <span class="n">dem</span><span class="o">.</span><span class="n">columns</span>
@@ -3389,10 +3389,10 @@ and hydrologic response units (HRUs).</p>
         <span class="n">fd_index</span> <span class="o">=</span> <span class="n">DEM</span><span class="p">(</span><span class="n">flow_direction</span><span class="o">.</span><span class="n">raster</span><span class="p">)</span><span class="o">.</span><span class="n">flow_direction_index</span><span class="p">()</span>
 
         <span class="c1"># read the river location raster</span>
-        <span class="n">river_a</span> <span class="o">=</span> <span class="n">river</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">river_a</span> <span class="o">=</span> <span class="n">river</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
         <span class="c1"># read the flow path length raster</span>
-        <span class="n">fpl_a</span> <span class="o">=</span> <span class="n">flow_path_length</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">fpl_a</span> <span class="o">=</span> <span class="n">flow_path_length</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
         <span class="c1"># trace the flow direction to the nearest river reach and store the location</span>
         <span class="c1"># of that nearest reach</span>
@@ -3915,7 +3915,7 @@ integer.</p>
 <details class="note" open>
   <summary>Note</summary>
   <p>Cells outside the catchment are identified by pyramids via
-<code>read_array(masked=True)</code> and stored as <code>NaN</code> in
+<code>io.read_array(masked=True)</code> and stored as <code>NaN</code> in
 :attr:<code>raster_array</code>, which is promoted to floating point so it can hold
 them. <code>no_elem</code>, <code>celli</code>/<code>cellj</code> and the width of :attr:<code>Par2d</code> all
 derive from that mask, so the parameter vector length follows the raster's
@@ -4300,7 +4300,7 @@ real domain.</p>
 
 <span class="sd">    Note:</span>
 <span class="sd">        Cells outside the catchment are identified by pyramids via</span>
-<span class="sd">        `read_array(masked=True)` and stored as `NaN` in</span>
+<span class="sd">        `io.read_array(masked=True)` and stored as `NaN` in</span>
 <span class="sd">        :attr:`raster_array`, which is promoted to floating point so it can hold</span>
 <span class="sd">        them. `no_elem`, `celli`/`cellj` and the width of :attr:`Par2d` all</span>
 <span class="sd">        derive from that mask, so the parameter vector length follows the raster's</span>
@@ -4421,7 +4421,7 @@ real domain.</p>
     <span class="c1"># also honours the band's GDAL mask band. Filling with NaN keeps the</span>
     <span class="c1"># float-array-with-NaN contract the rest of this class relies on.</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">raster_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">filled</span><span class="p">(</span>
-        <span class="n">raster</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">masked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="n">raster</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">masked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
     <span class="p">)</span>
     <span class="c1"># get the shape of the raster</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">rows</span> <span class="o">=</span> <span class="n">raster</span><span class="o">.</span><span class="n">rows</span>
@@ -4452,7 +4452,7 @@ real domain.</p>
         <span class="bp">self</span><span class="o">.</span><span class="n">no_elem</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="c1"># Count the cells the pyramids mask left intact (see</span>
-        <span class="c1"># FlowNetwork.no_elem for why not Dataset.count_domain_cells).</span>
+        <span class="c1"># FlowNetwork.no_elem for why not Dataset.analysis.count_domain_cells).</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">no_elem</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">raster_array</span><span class="p">)))</span>
 
     <span class="bp">self</span><span class="o">.</span><span class="n">no_parameters</span> <span class="o">=</span> <span class="n">no_parameters</span>
@@ -4972,7 +4972,7 @@ where cells with value 1 indicate river presence.</p>
 <span class="sd">            (e.g., after cropping with a polygon).</span>
 <span class="sd">    """</span>
     <span class="c1"># Use DEM raster information to run all loops</span>
-    <span class="n">dem_a</span> <span class="o">=</span> <span class="n">dem</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">dem_a</span> <span class="o">=</span> <span class="n">dem</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
     <span class="n">no_val</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="n">dem</span><span class="o">.</span><span class="n">no_data_value</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
     <span class="n">rows</span> <span class="o">=</span> <span class="n">dem</span><span class="o">.</span><span class="n">rows</span>
     <span class="n">cols</span> <span class="o">=</span> <span class="n">dem</span><span class="o">.</span><span class="n">columns</span>
@@ -4981,10 +4981,10 @@ where cells with value 1 indicate river presence.</p>
     <span class="n">fd_index</span> <span class="o">=</span> <span class="n">DEM</span><span class="p">(</span><span class="n">flow_direction</span><span class="o">.</span><span class="n">raster</span><span class="p">)</span><span class="o">.</span><span class="n">flow_direction_index</span><span class="p">()</span>
 
     <span class="c1"># read the river location raster</span>
-    <span class="n">river_a</span> <span class="o">=</span> <span class="n">river</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">river_a</span> <span class="o">=</span> <span class="n">river</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
     <span class="c1"># read the flow path length raster</span>
-    <span class="n">fpl_a</span> <span class="o">=</span> <span class="n">flow_path_length</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">fpl_a</span> <span class="o">=</span> <span class="n">flow_path_length</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
     <span class="c1"># trace the flow direction to the nearest river reach and store the location</span>
     <span class="c1"># of that nearest reach</span>

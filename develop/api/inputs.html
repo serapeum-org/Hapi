@@ -4322,7 +4322,7 @@ cross-checking against the model's own date index; the run itself is positional.
 <span class="sd">        whatever `to_netcdf` called the band.</span>
 
 <span class="sd">        The first file seeds the container and the other two are copied in with</span>
-<span class="sd">        `NetCDF.add_variable`; nothing touches disk until the write, so the sources are left</span>
+<span class="sd">        `NetCDF.variables.add`; nothing touches disk until the write, so the sources are left</span>
 <span class="sd">        as they are.</span>
 
 <span class="sd">        Args:</span>
@@ -4363,12 +4363,12 @@ cross-checking against the model's own date index; the run itself is positional.
 
         <span class="p">(</span><span class="n">seed_name</span><span class="p">,</span> <span class="n">seed_path</span><span class="p">),</span> <span class="o">*</span><span class="n">rest</span> <span class="o">=</span> <span class="n">sources</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
         <span class="n">combined</span> <span class="o">=</span> <span class="n">NetCDF</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">seed_path</span><span class="p">)</span>
-        <span class="n">combined</span><span class="o">.</span><span class="n">rename_variable</span><span class="p">(</span><span class="n">combined</span><span class="o">.</span><span class="n">variable_names</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">seed_name</span><span class="p">)</span>
+        <span class="n">combined</span><span class="o">.</span><span class="n">variables</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">combined</span><span class="o">.</span><span class="n">variable_names</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">seed_name</span><span class="p">)</span>
 
         <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">rest</span><span class="p">:</span>
             <span class="n">holder</span> <span class="o">=</span> <span class="n">NetCDF</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
-            <span class="n">combined</span><span class="o">.</span><span class="n">add_variable</span><span class="p">(</span><span class="n">holder</span><span class="p">)</span>
-            <span class="n">combined</span><span class="o">.</span><span class="n">rename_variable</span><span class="p">(</span><span class="n">holder</span><span class="o">.</span><span class="n">variable_names</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">name</span><span class="p">)</span>
+            <span class="n">combined</span><span class="o">.</span><span class="n">variables</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">holder</span><span class="p">)</span>
+            <span class="n">combined</span><span class="o">.</span><span class="n">variables</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">holder</span><span class="o">.</span><span class="n">variable_names</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">name</span><span class="p">)</span>
 
         <span class="n">out</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">out_path</span><span class="p">)</span>
         <span class="n">out</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">missing_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -4779,7 +4779,7 @@ comes out whose variables are named <code>precipitation</code>, <code>temperatur
 <code>evapotranspiration</code>, so a reader can ask for them by name rather than guessing at
 whatever <code>to_netcdf</code> called the band.</p>
 <p>The first file seeds the container and the other two are copied in with
-<code>NetCDF.add_variable</code>; nothing touches disk until the write, so the sources are left
+<code>NetCDF.variables.add</code>; nothing touches disk until the write, so the sources are left
 as they are.</p>
 
 
@@ -5006,7 +5006,7 @@ contributes would be a guess.</p>
 <span class="sd">    whatever `to_netcdf` called the band.</span>
 
 <span class="sd">    The first file seeds the container and the other two are copied in with</span>
-<span class="sd">    `NetCDF.add_variable`; nothing touches disk until the write, so the sources are left</span>
+<span class="sd">    `NetCDF.variables.add`; nothing touches disk until the write, so the sources are left</span>
 <span class="sd">    as they are.</span>
 
 <span class="sd">    Args:</span>
@@ -5047,12 +5047,12 @@ contributes would be a guess.</p>
 
     <span class="p">(</span><span class="n">seed_name</span><span class="p">,</span> <span class="n">seed_path</span><span class="p">),</span> <span class="o">*</span><span class="n">rest</span> <span class="o">=</span> <span class="n">sources</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
     <span class="n">combined</span> <span class="o">=</span> <span class="n">NetCDF</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">seed_path</span><span class="p">)</span>
-    <span class="n">combined</span><span class="o">.</span><span class="n">rename_variable</span><span class="p">(</span><span class="n">combined</span><span class="o">.</span><span class="n">variable_names</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">seed_name</span><span class="p">)</span>
+    <span class="n">combined</span><span class="o">.</span><span class="n">variables</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">combined</span><span class="o">.</span><span class="n">variable_names</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">seed_name</span><span class="p">)</span>
 
     <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">rest</span><span class="p">:</span>
         <span class="n">holder</span> <span class="o">=</span> <span class="n">NetCDF</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">source</span><span class="p">)</span>
-        <span class="n">combined</span><span class="o">.</span><span class="n">add_variable</span><span class="p">(</span><span class="n">holder</span><span class="p">)</span>
-        <span class="n">combined</span><span class="o">.</span><span class="n">rename_variable</span><span class="p">(</span><span class="n">holder</span><span class="o">.</span><span class="n">variable_names</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">name</span><span class="p">)</span>
+        <span class="n">combined</span><span class="o">.</span><span class="n">variables</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">holder</span><span class="p">)</span>
+        <span class="n">combined</span><span class="o">.</span><span class="n">variables</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">holder</span><span class="o">.</span><span class="n">variable_names</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">name</span><span class="p">)</span>
 
     <span class="n">out</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">out_path</span><span class="p">)</span>
     <span class="n">out</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">missing_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -7691,7 +7691,7 @@ array it is measured from.</p>
 is derived here instead, so the grid can never disagree with the accumulation array
 it came from.</p>
 <p>Cells outside the domain are <code>NaN</code> in both arrays: masking is delegated to pyramids
-via <code>read_array(masked=True)</code>, which compares integer bands to the sentinel exactly
+via <code>io.read_array(masked=True)</code>, which compares integer bands to the sentinel exactly
 and honours a band's GDAL mask.</p>
 
 
@@ -8219,7 +8219,7 @@ is slated to move to <code>digital-rivers</code>, so it is left as it is and doc
 <span class="sd">    it came from.</span>
 
 <span class="sd">    Cells outside the domain are `NaN` in both arrays: masking is delegated to pyramids</span>
-<span class="sd">    via `read_array(masked=True)`, which compares integer bands to the sentinel exactly</span>
+<span class="sd">    via `io.read_array(masked=True)`, which compares integer bands to the sentinel exactly</span>
 <span class="sd">    and honours a band's GDAL mask.</span>
 
 <span class="sd">    Attributes:</span>
@@ -8542,7 +8542,7 @@ is slated to move to <code>digital-rivers</code>, so it is left as it is and doc
         <span class="k">with</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">flow_acc</span><span class="p">)</span> <span class="k">as</span> <span class="n">acc</span><span class="p">:</span>
             <span class="n">_warn_if_no_sentinel</span><span class="p">(</span><span class="n">acc</span><span class="p">,</span> <span class="s2">"flow accumulation"</span><span class="p">)</span>
             <span class="n">acc_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">filled</span><span class="p">(</span>
-                <span class="n">acc</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">masked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+                <span class="n">acc</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">masked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
             <span class="p">)</span>
             <span class="n">transform</span> <span class="o">=</span> <span class="n">acc</span><span class="o">.</span><span class="n">transform</span>
 
@@ -8551,7 +8551,7 @@ is slated to move to <code>digital-rivers</code>, so it is left as it is and doc
             <span class="k">with</span> <span class="n">DEM</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">flow_dir</span><span class="p">)</span> <span class="k">as</span> <span class="n">direction</span><span class="p">:</span>
                 <span class="n">_warn_if_no_sentinel</span><span class="p">(</span><span class="n">direction</span><span class="p">,</span> <span class="s2">"flow direction"</span><span class="p">)</span>
                 <span class="n">dir_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">filled</span><span class="p">(</span>
-                    <span class="n">direction</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">masked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+                    <span class="n">direction</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">masked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
                 <span class="p">)</span>
                 <span class="n">codes</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">_to_int_codes</span><span class="p">(</span><span class="n">dir_arr</span><span class="p">))</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
                 <span class="k">if</span> <span class="ow">not</span> <span class="n">codes</span> <span class="o">&lt;=</span> <span class="nb">set</span><span class="p">(</span><span class="n">D8_CODES</span><span class="p">):</span>
@@ -9211,7 +9211,7 @@ inside the catchment.</p>
     <span class="k">with</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">flow_acc</span><span class="p">)</span> <span class="k">as</span> <span class="n">acc</span><span class="p">:</span>
         <span class="n">_warn_if_no_sentinel</span><span class="p">(</span><span class="n">acc</span><span class="p">,</span> <span class="s2">"flow accumulation"</span><span class="p">)</span>
         <span class="n">acc_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">filled</span><span class="p">(</span>
-            <span class="n">acc</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">masked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+            <span class="n">acc</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">masked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
         <span class="p">)</span>
         <span class="n">transform</span> <span class="o">=</span> <span class="n">acc</span><span class="o">.</span><span class="n">transform</span>
 
@@ -9220,7 +9220,7 @@ inside the catchment.</p>
         <span class="k">with</span> <span class="n">DEM</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">flow_dir</span><span class="p">)</span> <span class="k">as</span> <span class="n">direction</span><span class="p">:</span>
             <span class="n">_warn_if_no_sentinel</span><span class="p">(</span><span class="n">direction</span><span class="p">,</span> <span class="s2">"flow direction"</span><span class="p">)</span>
             <span class="n">dir_arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ma</span><span class="o">.</span><span class="n">filled</span><span class="p">(</span>
-                <span class="n">direction</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">masked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+                <span class="n">direction</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">read_array</span><span class="p">(</span><span class="n">band</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">masked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
             <span class="p">)</span>
             <span class="n">codes</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">_to_int_codes</span><span class="p">(</span><span class="n">dir_arr</span><span class="p">))</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">codes</span> <span class="o">&lt;=</span> <span class="nb">set</span><span class="p">(</span><span class="n">D8_CODES</span><span class="p">):</span>
@@ -10674,14 +10674,14 @@ alignment (coordinate system, rows, columns, resolution).</p>
         <span class="n">ub</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">PARAMETERS_LIST</span><span class="p">)):</span>
             <span class="n">dataset</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">max_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">PARAMETERS_LIST</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">.tif"</span><span class="p">)</span>
-            <span class="n">vals</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="n">mask</span><span class="o">=</span><span class="n">basin</span><span class="p">)</span>
+            <span class="n">vals</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="n">mask</span><span class="o">=</span><span class="n">basin</span><span class="p">)</span>
             <span class="n">ub</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">vals</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">vals</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"max"</span><span class="p">])</span>
 
         <span class="c1"># min values</span>
         <span class="n">lb</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">PARAMETERS_LIST</span><span class="p">)):</span>
             <span class="n">dataset</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">min_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">PARAMETERS_LIST</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">.tif"</span><span class="p">)</span>
-            <span class="n">vals</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="n">mask</span><span class="o">=</span><span class="n">basin</span><span class="p">)</span>
+            <span class="n">vals</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="n">mask</span><span class="o">=</span><span class="n">basin</span><span class="p">)</span>
             <span class="n">lb</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">vals</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">vals</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"min"</span><span class="p">])</span>
 
         <span class="n">par</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">PARAMETERS_LIST</span><span class="p">)</span>
@@ -10755,7 +10755,7 @@ alignment (coordinate system, rows, columns, resolution).</p>
                 <span class="n">dataset</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span>
                     <span class="n">parameters_path</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">PARAMETERS_LIST</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">.tif"</span>
                 <span class="p">)</span>
-                <span class="n">vals</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="n">mask</span><span class="o">=</span><span class="n">gdf</span><span class="p">)</span>
+                <span class="n">vals</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="n">mask</span><span class="o">=</span><span class="n">gdf</span><span class="p">)</span>
                 <span class="n">stats</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">PARAMETERS_LIST</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">vals</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
                     <span class="p">:,</span> <span class="p">[</span><span class="s2">"min"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"std"</span><span class="p">]</span>
                 <span class="p">]</span><span class="o">.</span><span class="n">values</span>
@@ -10870,7 +10870,7 @@ alignment (coordinate system, rows, columns, resolution).</p>
         <span class="n">avg</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">cube</span><span class="o">.</span><span class="n">time_length</span><span class="p">):</span>
             <span class="n">dataset</span> <span class="o">=</span> <span class="n">cube</span><span class="o">.</span><span class="n">iloc</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-            <span class="n">stats</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">stats</span><span class="p">()</span>
+            <span class="n">stats</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">stats</span><span class="p">()</span>
             <span class="n">avg</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">stats</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"mean"</span><span class="p">])</span>
 
         <span class="k">return</span> <span class="n">avg</span>
@@ -11461,7 +11461,7 @@ statistics; wrap them in <code>float()</code> if a built-in is required.</p>
     <span class="n">avg</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">cube</span><span class="o">.</span><span class="n">time_length</span><span class="p">):</span>
         <span class="n">dataset</span> <span class="o">=</span> <span class="n">cube</span><span class="o">.</span><span class="n">iloc</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
-        <span class="n">stats</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">stats</span><span class="p">()</span>
+        <span class="n">stats</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">stats</span><span class="p">()</span>
         <span class="n">avg</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">stats</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"mean"</span><span class="p">])</span>
 
     <span class="k">return</span> <span class="n">avg</span>
@@ -11791,7 +11791,7 @@ exist.</p>
             <span class="n">dataset</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span>
                 <span class="n">parameters_path</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">PARAMETERS_LIST</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">.tif"</span>
             <span class="p">)</span>
-            <span class="n">vals</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="n">mask</span><span class="o">=</span><span class="n">gdf</span><span class="p">)</span>
+            <span class="n">vals</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="n">mask</span><span class="o">=</span><span class="n">gdf</span><span class="p">)</span>
             <span class="n">stats</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">PARAMETERS_LIST</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">vals</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
                 <span class="p">:,</span> <span class="p">[</span><span class="s2">"min"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"std"</span><span class="p">]</span>
             <span class="p">]</span><span class="o">.</span><span class="n">values</span>
@@ -12037,14 +12037,14 @@ not set.</p>
     <span class="n">ub</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">PARAMETERS_LIST</span><span class="p">)):</span>
         <span class="n">dataset</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">max_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">PARAMETERS_LIST</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">.tif"</span><span class="p">)</span>
-        <span class="n">vals</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="n">mask</span><span class="o">=</span><span class="n">basin</span><span class="p">)</span>
+        <span class="n">vals</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="n">mask</span><span class="o">=</span><span class="n">basin</span><span class="p">)</span>
         <span class="n">ub</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">vals</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">vals</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"max"</span><span class="p">])</span>
 
     <span class="c1"># min values</span>
     <span class="n">lb</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
     <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">PARAMETERS_LIST</span><span class="p">)):</span>
         <span class="n">dataset</span> <span class="o">=</span> <span class="n">Dataset</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">min_dir</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">PARAMETERS_LIST</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="si">}</span><span class="s2">.tif"</span><span class="p">)</span>
-        <span class="n">vals</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="n">mask</span><span class="o">=</span><span class="n">basin</span><span class="p">)</span>
+        <span class="n">vals</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">analysis</span><span class="o">.</span><span class="n">stats</span><span class="p">(</span><span class="n">mask</span><span class="o">=</span><span class="n">basin</span><span class="p">)</span>
         <span class="n">lb</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">vals</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">vals</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="s2">"min"</span><span class="p">])</span>
 
     <span class="n">par</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">PARAMETERS_LIST</span><span class="p">)</span>
