@@ -25,11 +25,12 @@ import numpy as np
 import pandas as pd
 from osgeo import gdal
 
+import hapi.calibration.distribution as DP
+import hapi.conceptual.hbv as HBV
+
 # import Wrapper
 # import hapi.GISpy as GIS
 import hapi.gis.giscatchment as GC
-import hapi.rrm.hbv as HBV
-import hapi.rrm.parameters as DP
 import hapi.sm.performancecriteria as PC
 
 # functions
@@ -117,7 +118,7 @@ Qobs[6] = np.loadtxt(path + "Discharge/Qout_c.txt")
 Qobs = Qobs.as_matrix()
 
 stations = pd.read_excel(
-    path + "Discharge/stations/4000/Q.xlsx", sheetname="coordinates", convert_float=True
+    path + "Discharge/stations/4000/Q.xlsx", sheet_name="coordinates"
 )
 coordinates = stations[["id", "x", "y", "weight"]][:]
 

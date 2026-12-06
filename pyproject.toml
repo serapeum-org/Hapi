@@ -26,7 +26,7 @@ classifiers = [
 requires-python = ">= 3.11, <4"
 
 dependencies = [
-    "pyramids-gis >=0.54.0",
+    "pyramids-gis >=0.63.0",
     "loguru >=0.7.2",
     "numpy >=2.1.3",
     "pandas >=3.0.0",
@@ -34,10 +34,13 @@ dependencies = [
     "scipy >=1.17.0",
     "statista >=0.8.0",
     "Oasis-Optimization >=1.0.3",
-    "cleopatra >=0.32.0",
+    # Floor at 0.39: 0.38 grouped `ArrayGlyph.animate`'s playback keywords into
+    # `playback=Animation(...)`, and cleopatra raises on a keyword it no longer knows
+    # rather than ignoring it, so `interval=` against an older release is a hard failure.
+    "cleopatra >=0.39.0",
     "matplotlib >=3.11.0",
     "pyyaml >=6.0",
-    # Capped at the major boundary: `hapi.config` is built on pydantic 2's API -- ConfigDict
+    # Capped at the major boundary: `hapi.core.config` is built on pydantic 2's API -- ConfigDict
     # spreading, `protected_namespaces=()`, `model_fields_set`, `Field(min_length=...)` on a
     # list -- none of which a pydantic 3 is obliged to keep.
     "pydantic >=2.0,<3"
@@ -94,9 +97,9 @@ documentation = "https://serapeum-org.github.io/Hapi"
 Changelog = "https://github.com/serapeum-org/Hapi/blob/main/docs/change-log.md"
 
 [project.scripts]
-download-parameters = "hapi.parameters.parameters:main"
-download-parameter-set = "hapi.parameters.parameters:main"
-list-parameter-names = "hapi.parameters.parameters:main"
+download-parameters = "hapi.data.figshare:main"
+download-parameter-set = "hapi.data.figshare:main"
+list-parameter-names = "hapi.data.figshare:main"
 
 
 [build-system]
@@ -186,13 +189,13 @@ exclude = [
 
 [[tool.mypy.overrides]]
 module = [
-    "hapi.catchment",
+    "hapi.model.catchment",
 ]
 # The builder itself, and the last module on this list. `Catchment` is assembled by
 # successive read_*() calls, so its inputs are X | None until the matching one has run --
 # which mypy cannot verify and which is honest rather than a defect. Everything that
 # *consumes* a catchment now narrows first and type-checks clean: `run`, `wrapper` and
-# `distrrm` through `hapi.runs`, and `calibration` through its own accessors plus the
+# `distrrm` through `hapi.simulation.validated`, and `calibration` through its own accessors plus the
 # `SpatialDistribution` protocol.
 disable_error_code = [
     "union-attr",
@@ -205,7 +208,7 @@ disable_error_code = [
 ]
 
 [[tool.mypy.overrides]]
-module = "hapi.rrm.base_model"
+module = "hapi.conceptual.base"
 disable_error_code = ["empty-body"]
 
 
@@ -261,11 +264,12 @@ description = "Run all test suite"
 # than leaving as prose that drifts. Add a module here once its examples pass.
 cmd = [
     "pytest", "--doctest-modules", "-p", "no:cacheprovider", "--no-cov",
-    "src/hapi/config.py", "src/hapi/catchment.py",
-    "src/hapi/conceptual.py", "src/hapi/inputs.py", "src/hapi/period.py",
-    "src/hapi/results.py", "src/hapi/runs.py",
-    "src/hapi/routing.py",
-    "src/hapi/run.py", "src/hapi/calibration.py",
+    "src/hapi/core/config.py", "src/hapi/core/period.py",
+    "src/hapi/model", "src/hapi/conceptual/setup.py",
+    "src/hapi/inputs",
+    "src/hapi/simulation/results.py", "src/hapi/simulation/validated.py",
+    "src/hapi/engine/routing.py", "src/hapi/engine/run.py",
+    "src/hapi/calibration/search.py",
 ]
 description = "Run the doctests of the modules whose examples are executable"
 

@@ -7,7 +7,7 @@ exercise of `Run.run_distributed_with_lake` outside the unit tests.
 is untracked -- 85 files, about 2 MB: `lakedata.csv`, `Lakeparameters.txt`, `curve.txt`,
 `initial-jiboa.txt`, `Initial-lake.txt`, and the `meteo-data/`, `gis-data/`, `parameters/`
 and `gauges/` trees. A clone will not have it, and the script raises on the first read.
-`tests/rrm/data/jiboa/` carries only the lake record and its parameters, which is not
+`tests/datasets/jiboa/` carries only the lake record and its parameters, which is not
 enough to drive this.
 
 Run it from the repository root, so the relative paths below resolve.
@@ -21,15 +21,16 @@ import numpy as np
 
 matplotlib.use("TkAgg")
 import statista.descriptors as metrics
-from cleopatra.glyphs.gridded.array_glyph import FrameLabel
+from cleopatra.glyphs.gridded.array_glyph import Animation, FrameLabel
 from cleopatra.styling.params import CellValues
 from cleopatra.styling.scaling import ColorScaling
 
-from hapi.catchment import Catchment, Lake
+from hapi.conceptual.hbv import HBV
+from hapi.conceptual.hbv_lake import HBVLake
+from hapi.engine.run import Run
 from hapi.inputs import FlowNetwork, MeteoInputs
-from hapi.rrm.hbv import HBV
-from hapi.rrm.hbv_lake import HBVLake
-from hapi.run import Run
+from hapi.model.catchment import Catchment
+from hapi.model.lake import Lake
 
 # %%
 root_dir = Path(r"examples/hydrological-model/jiboa/data")
@@ -192,7 +193,8 @@ upper zone and lower zone discharge, and the state variables. The keyword
 arguments are forwarded to
 ``cleopatra.glyphs.gridded.array_glyph.ArrayGlyph.animate``; see its docstring
 for the full list of supported options. Since cleopatra 0.30 the styling
-keywords are grouped into typed objects (``color``, ``cells``, ``frame_label``).
+keywords are grouped into typed objects (``color``, ``cells``), and since 0.38
+the playback ones (``interval``, ``frame_label``) live on ``playback=Animation``.
 """
 
 plotstart = "2012-07-20"
@@ -205,10 +207,9 @@ Anim = Jiboa.results.animate(
     option=3,
     cells=CellValues(show=False, background_threshold=160),
     ticks_spacing=10,
-    interval=10,
+    playback=Animation(interval=10, frame_label=FrameLabel(location=[0.6, 0.8])),
     gauges=None,
     cmap="inferno",
-    frame_label=FrameLabel(location=[0.6, 0.8]),
     color=ColorScaling.power(gamma=0.08),
 )
 # %%

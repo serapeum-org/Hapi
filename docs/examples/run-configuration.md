@@ -10,9 +10,9 @@ A run configuration moves all of it into a YAML file that sits beside the data i
 same order:
 
 ```python
-from hapi.catchment import Catchment
-from hapi.routing import Routing
-from hapi.run import Run
+from hapi.model.catchment import Catchment
+from hapi.engine.routing import Routing
+from hapi.engine.run import Run
 
 Coello = Catchment.from_yaml(
     "examples/hydrological-model/coello/run/coello-lumped-model-run.yaml"
