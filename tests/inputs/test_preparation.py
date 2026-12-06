@@ -125,7 +125,13 @@ def max_min_parameter_set(tmp_path, coello_basin, monkeypatch) -> None:
         directory.mkdir()
         for position, name in enumerate(PARAMETERS_LIST, start=1):
             inside = offset + position
-            array = np.full((rows, cols), float(inside + 1), dtype=np.float32)
+            # The ring sits on the far side of the statistic being read -- above the
+            # basin value in `max/`, below it in `min/` -- so an unmasked read reports
+            # the ring rather than the basin. A ring above the value in both sets would
+            # leave the `lb` assertion blind to a dropped mask, since the minimum over
+            # the whole raster would still be the basin value.
+            ring_value = inside + 1 if bound == "max" else inside - 1
+            array = np.full((rows, cols), float(ring_value), dtype=np.float32)
             array[ring:-ring, ring:-ring] = float(inside)
             Dataset.from_array(
                 array,
