@@ -14,11 +14,12 @@ dem_path = "Data/GIS/Hapi_GIS_Data/acc4000.tif"
 SaveTo = "data/parameters/"
 # %%
 # create a raster typical to the DEM and fill its domain cells with one value
+# (fill_domain writes the data cells; fillna is the one that writes the gaps)
 dem = Dataset.read_file(dem_path)
 
 K = 1
-dem.fill(K, path=SaveTo + "11_K_muskingum.tif")
+dem.analysis.fill_domain(K, path=SaveTo + "11_K_muskingum.tif")
 # %%
 X = 0.2
 
-dem.fill(X, path=SaveTo + "12_X_muskingum.tif")
+dem.analysis.fill_domain(X, path=SaveTo + "12_X_muskingum.tif")

@@ -18,8 +18,15 @@ from hapi.inputs.rasters import _infer_date_format
 PARAMETER_EPSG = 32618
 PARAMETER_CELL_SIZE = 5_000.0
 PARAMETER_MARGIN = 10_000.0
-# Added to the border ring so an unmasked read is far from the in-basin value.
+# Separates the two parameter sets so a bound says which directory it came from:
+# `max/` rasters are built around this offset, `min/` rasters around zero. In the older
+# single-set fixture it is instead added to the border ring, to put an unmasked read far
+# from the in-basin value.
 PARAMETER_OUTSIDE_OFFSET = 1_000
+# Second in-basin value, offset from the one the bound's column must report, so `min` and
+# `max` differ inside the mask and each assertion pins its own statistic. Small enough to
+# stay clear of the +/-1 border ring, large enough to exceed assert_allclose's default rtol.
+PARAMETER_SPREAD = 0.5
 
 
 def test_prepare_inputs(
@@ -97,6 +104,131 @@ class TestExtractParameters:
     #     ).all()
 
 
+@pytest.fixture
+def max_min_parameter_set(tmp_path, coello_basin, monkeypatch) -> None:
+    """Write synthetic `max/` and `min/` HBV parameter sets over the Coello basin.
+
+    `extract_parameters_boundaries` reads two directories of 18 rasters and reports one
+    statistic from each, so each raster is built to discriminate all three ways the reader
+    can be wrong:
+
+    - **Wrong directory.** The `max/` set is built around `PARAMETER_OUTSIDE_OFFSET` and
+      the `min/` set around zero, so a bound says which directory it came from. This is
+      what catches both loops being wired to the same one.
+    - **Wrong statistic column.** Inside the basin each raster carries two values, one
+      `PARAMETER_SPREAD` from the other, on alternating rows: the value the bound's column
+      must report (the maximum in `max/`, the minimum in `min/`) and one on the far side.
+      So `min != max` inside the mask and reading the other column fails.
+    - **No mask.** A border ring the basin cannot reach sits beyond the reported value --
+      above it in `max/`, below it in `min/` -- so an unmasked read reports the ring.
+
+    The two in-basin values are laid out as contiguous top/bottom halves, not alternating
+    rows. `extract_parameters_boundaries` reads `stats()` at its default `approx_ok=True`,
+    so GDAL computes approximate statistics from a decimated sample of the band -- which
+    aliases a row-parity pattern and reports `min == max`, making the whole raster
+    non-discriminating. Measured on this grid: parity gives `min=1001.00 max=1001.00` at
+    `approx_ok=True` (and `min=1000.50` only at `approx_ok=False`), while the halves give
+    `min=1000.50 max=1001.00` either way.
+
+    Args:
+        tmp_path: Pytest temporary directory.
+        coello_basin: The Coello catchment polygon fixture.
+        monkeypatch: Pytest monkeypatch fixture, used to point `HAPI_DATA_DIR` here.
+    """
+    x_min, y_min, x_max, y_max = coello_basin.to_crs(crs=PARAMETER_EPSG).total_bounds
+    ring = int(PARAMETER_MARGIN / PARAMETER_CELL_SIZE)
+    cols = 2 * ring + ceil((x_max - x_min) / PARAMETER_CELL_SIZE)
+    rows = 2 * ring + ceil((y_max - y_min) / PARAMETER_CELL_SIZE)
+
+    for bound, offset in (("max", PARAMETER_OUTSIDE_OFFSET), ("min", 0)):
+        directory = tmp_path / bound
+        directory.mkdir()
+        for position, name in enumerate(PARAMETERS_LIST, start=1):
+            reported = offset + position
+            if bound == "max":
+                other, ring_value = reported - PARAMETER_SPREAD, reported + 1
+            else:
+                other, ring_value = reported + PARAMETER_SPREAD, reported - 1
+            array = np.full((rows, cols), float(ring_value), dtype=np.float32)
+            array[ring:-ring, ring:-ring] = float(other)
+            half = ring + (rows - 2 * ring) // 2
+            array[ring:half, ring:-ring] = float(reported)
+            Dataset.from_array(
+                array,
+                geo_ref=GeoReference(
+                    geo=(
+                        x_min - PARAMETER_MARGIN,
+                        PARAMETER_CELL_SIZE,
+                        0.0,
+                        y_max + PARAMETER_MARGIN,
+                        0.0,
+                        -PARAMETER_CELL_SIZE,
+                    ),
+                    epsg=PARAMETER_EPSG,
+                ),
+                no_data_value=-9999.0,
+                path=directory / f"{name}.tif",
+            ).close()
+
+    monkeypatch.setenv("HAPI_DATA_DIR", str(tmp_path))
+
+
+def test_extract_parameters_boundaries_reads_each_bound_from_its_directory(
+    coello_basin: FeatureCollection, max_min_parameter_set
+):
+    """Test that the upper bound comes from `max/` and the lower from `min/`.
+
+    Args:
+        coello_basin: The Coello catchment polygon fixture.
+        max_min_parameter_set: Synthetic `max/` and `min/` sets under `HAPI_DATA_DIR`.
+
+    Test scenario:
+        The real test of this reader is `fig_share`-marked, so it needs the FigShare
+        download and never runs in CI -- which left the two zonal-statistics calls
+        unexercised. The two sets are offset by a known constant, so swapping the
+        directories or reading the wrong column shows up as a numeric mismatch rather than
+        as a plausible-looking frame.
+    """
+    par = Inputs.extract_parameters_boundaries(coello_basin)
+
+    positions = np.arange(1, len(PARAMETERS_LIST) + 1, dtype=float)
+
+    assert list(par.index) == PARAMETERS_LIST, (
+        f"expected one row per parameter in PARAMETERS_LIST order, got {list(par.index)}"
+    )
+    np.testing.assert_allclose(
+        par["ub"].to_numpy(dtype=float),
+        positions + PARAMETER_OUTSIDE_OFFSET,
+        err_msg="ub must be the max/ raster's basin value, one per parameter",
+    )
+    np.testing.assert_allclose(
+        par["lb"].to_numpy(dtype=float),
+        positions,
+        err_msg="lb must be the min/ raster's basin value, one per parameter",
+    )
+
+
+def test_extract_parameters_boundaries_requires_the_max_and_min_directories(
+    coello_basin: FeatureCollection, tmp_path, monkeypatch
+):
+    """Test that a data directory without `max/` and `min/` is refused.
+
+    Args:
+        coello_basin: The Coello catchment polygon fixture.
+        tmp_path: Pytest temporary directory.
+        monkeypatch: Pytest monkeypatch fixture, used to point `HAPI_DATA_DIR` here.
+
+    Test scenario:
+        `HAPI_DATA_DIR` is where the FigShare download lands, so on a machine that has
+        never run it the directory exists but is empty. The reader has to say so rather
+        than failing later inside pyramids on a missing file.
+    """
+    monkeypatch.setenv("HAPI_DATA_DIR", str(tmp_path))
+
+    with pytest.raises(FileNotFoundError):
+        Inputs.extract_parameters_boundaries(coello_basin)
+
+
 @pytest.mark.fig_share
 def test_extract_parameters_boundaries(
     download_max_min_parameter, coello_basin: FeatureCollection
@@ -169,7 +301,7 @@ def test_create_lumped_parameter():
     expected = []
     for i in range(cube.time_length):
         dataset = cube.iloc(i)
-        arr = dataset.read_array(band=0).astype(np.float64)
+        arr = dataset.io.read_array(band=0).astype(np.float64)
         valid = arr[~np.isclose(arr, dataset.no_data_value[0], rtol=1e-5)]
         expected.append(valid.mean())
     assert len(lumped_data) == 10
@@ -426,7 +558,7 @@ class TestVectorTypes:
         Test scenario:
             geopandas was dropped from ``[project].dependencies`` because nothing in
             ``src/hapi`` imports it any more — it arrives transitively through
-            pyramids-gis. That matters beyond tidiness: pyramids excludes geopandas on
+            pyramids-core. That matters beyond tidiness: pyramids excludes geopandas on
             win_arm64 (it vendors the vector stack there), and Hapi's unconditional pin
             overrode that exclusion. This scan keeps the import from creeping back and
             re-breaking that platform.
@@ -473,7 +605,7 @@ class TestVectorTypes:
 
         assert not any("geopandas" in spec for spec in declared), (
             "geopandas is declared again in [project].dependencies but nothing in "
-            "src/hapi imports it; it arrives transitively via pyramids-gis, which "
+            "src/hapi imports it; it arrives transitively via pyramids-core, which "
             "deliberately excludes it on win_arm64"
         )
 
@@ -496,7 +628,7 @@ class TestReadRastersOrdering:
                 np.full((4, 4), float(i), dtype=np.float32),
                 geo_ref=GeoReference(geo=(0.0, 0.05, 0.0, 0.2, 0.0, -0.05), epsg=4326),
                 no_data_value=-9999.0,
-            ).to_file(tmp_path / f"{i}_Par_x.tif")
+            ).io.to_file(tmp_path / f"{i}_Par_x.tif")
         return tmp_path
 
     def test_numeric_mode_orders_by_value_not_lexicographically(self, unpadded_rasters):
@@ -554,7 +686,7 @@ class TestReadRastersDateInference:
                 np.full((4, 4), float(i + 1), dtype=np.float32),
                 geo_ref=GeoReference(geo=(0.0, 0.05, 0.0, 0.2, 0.0, -0.05), epsg=4326),
                 no_data_value=-9999.0,
-            ).to_file(tmp_path / f"{i}_precip_2009.01.{i + 1:02d}.tif")
+            ).io.to_file(tmp_path / f"{i}_precip_2009.01.{i + 1:02d}.tif")
         return tmp_path
 
     @pytest.mark.parametrize(
@@ -668,7 +800,7 @@ class TestReadRastersDateInference:
                 np.full((4, 4), float(day), dtype=np.float32),
                 geo_ref=GeoReference(geo=(0.0, 0.05, 0.0, 0.2, 0.0, -0.05), epsg=4326),
                 no_data_value=-9999.0,
-            ).to_file(tmp_path / f"precip_{day:02d}.02.1990.tif")
+            ).io.to_file(tmp_path / f"precip_{day:02d}.02.1990.tif")
 
         with pytest.warns(UserWarning, match="file_name_data_fmt"):
             read_rasters(tmp_path, regex_string=r"\d{2}.\d{2}.\d{4}", date=True)

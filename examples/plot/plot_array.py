@@ -75,7 +75,7 @@ src.plot(
 )
 # %%
 src = Dataset.read_file(RasterBPath)
-arr = src.read_array(band=0)
+arr = src.io.read_array(band=0)
 # %% cell value labels
 src.plot(
     band=0,
@@ -87,7 +87,7 @@ src.plot(
 # them to array indices, and pass them as a [value, row, col] array wrapped in
 # a PointOverlay, which also carries the marker and value-label styling
 points = pd.read_csv(pointsPath)
-loc = src.map_to_array_coordinates(points)
+loc = src.cell.rowcol(points, clip=True)
 points_arr = np.column_stack([points["id"].to_numpy(), loc])
 src.plot(
     band=0,

@@ -41,7 +41,7 @@ River = Dataset.read_file(path + "river.tif")
 # river_A=River.ReadAsArray()
 # slope
 Slope = Dataset.read_file(path + "slope.tif")
-Slope_A = Slope.read_array(band=0)
+Slope_A = Slope.io.read_array(band=0)
 no_val_slope = np.float32(Slope.no_data_value[0])
 # %% calculate HAND and DTND
 HAND, DTND = DP.hru_hand(DEM, FD, FPL, River)

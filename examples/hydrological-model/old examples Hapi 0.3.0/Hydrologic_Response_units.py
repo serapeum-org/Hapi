@@ -20,7 +20,7 @@ no_parameters = 12
 # The classified raster defining the HRUs. `Parameters` takes a pyramids Dataset, and the
 # HRU shape is read off it, so it is handed to the constructor rather than to the method.
 soil_type = Dataset.read_file(path + "soil_classes.tif")
-soil_A = soil_type.read_array()
+soil_A = soil_type.io.read_array()
 
 no_lumped_par = 2
 lumped_par_pos = [6, 8]

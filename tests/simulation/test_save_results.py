@@ -128,7 +128,7 @@ def test_save_values_match_the_model_array(
         0
     ]
     expected = coello_run.results.state_variables[:, :, start_i, 0]
-    actual = Dataset.read_file(written[0]).read_array(band=0)
+    actual = Dataset.read_file(written[0]).io.read_array(band=0)
 
     np.testing.assert_allclose(
         actual, expected, rtol=1e-5, err_msg="the first raster must hold the first step"

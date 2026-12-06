@@ -107,8 +107,9 @@ the NetCDF in its own folder leaves the GeoTIFF directory holding nothing else, 
 whole folder at once.
 
 ERA5 evapotranspiration is negative by convention — the meteorological convention is that downward vertical fluxes
-are positive — so the values must be flipped before the model reads them. `Dataset.apply(np.abs)` does that; see
-`01-coello-prepare_inputdata.py` in the [prepare-Input-data examples][prepare-inputs].
+are positive — so the values must be flipped before the model reads them.
+`Dataset.analysis.apply(np.abs)` does that; see `01-coello-prepare_inputdata.py` in the
+[prepare-Input-data examples][prepare-inputs].
 
 [prepare-inputs]: https://github.com/serapeum-org/Hapi/tree/main/examples/hydrological-model/coello/prepare-Input-data
 

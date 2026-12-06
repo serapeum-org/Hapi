@@ -4,7 +4,7 @@ Covers ``FlowNetwork.from_rasters`` and
 ``Catchment.read_flow_path_length`` — the three readers changed on
 ``refactor/delegate-gis-to-pyramids``, where a hand-rolled
 ``math.isclose(..., rel_tol=0.001)`` loop was replaced by
-``Dataset.read_array(masked=True)``.
+``Dataset.io.read_array(masked=True)``.
 
 The behavioural centrepiece is the *near-sentinel* case: the old tolerance masked any
 value within 0.1% of the no-data marker, so a legitimate ``-9990`` beside a ``-9999``
@@ -219,7 +219,7 @@ class TestReadFlowAcc:
         """Test that ``no_elem`` is counted from the masked array, not by a fuzzy comparison.
 
         Test scenario:
-            Guards against "simplifying" the count to ``Dataset.count_domain_cells()``.
+            Guards against "simplifying" the count to ``Dataset.analysis.count_domain_cells()``.
             That helper re-reads the raster and compares with ``is_no_data``'s default
             relative tolerance, which masks values within 0.1% of the sentinel: on this
             raster it reports 3 domain cells where the masked array correctly has 4.
@@ -236,7 +236,7 @@ class TestReadFlowAcc:
         # Deliberately not asserting count_domain_cells() == 3 here. That would pin an
         # upstream defect: a correct fix in pyramids would turn this red on a branch that
         # changed nothing. What matters is Hapi's own contract, asserted above.
-        helper_count = Dataset.read_file(path).count_domain_cells()
+        helper_count = Dataset.read_file(path).analysis.count_domain_cells()
         if helper_count == catchment.flow_network.no_elem:
             pytest.skip(
                 "pyramids' count_domain_cells now agrees with the masked array; the "
@@ -259,7 +259,7 @@ class TestReadFlowAcc:
             np.array([[0, 1], [2, 3]], dtype="int32"), name="acc_maskband.tif"
         )
         ds = Dataset.read_file(path, read_only=False)
-        ds.create_mask_band()
+        ds.analysis.create_mask_band()
         band = ds.raster.GetRasterBand(1).GetMaskBand()
         band.WriteArray(np.array([[255, 255], [0, 255]], dtype="uint8"))
         ds.raster.FlushCache()
@@ -445,7 +445,7 @@ class TestReadFlowAcc:
         gt[1] = -gt[1]
         flipped_path = path.replace(".tif", "_flipped.tif")
         Dataset.from_array(
-            flipped.read_array(band=0),
+            flipped.io.read_array(band=0),
             geo_ref=GeoReference(geo=tuple(gt), epsg=EPSG),
             no_data_value=NO_DATA,
             path=flipped_path,
@@ -513,7 +513,7 @@ class TestReadFlowAcc:
             write_raster(np.array([[0, 1], [2, NO_DATA]], dtype="int32"))
         )
         asc_path = tmp_path / "acc.asc"
-        source.to_file(asc_path)
+        source.io.to_file(asc_path)
 
         catchment.flow_network = FlowNetwork.from_rasters(asc_path)
 

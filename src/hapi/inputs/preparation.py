@@ -203,14 +203,14 @@ class Inputs:
         ub = list()
         for i in range(len(PARAMETERS_LIST)):
             dataset = Dataset.read_file(max_dir / f"{PARAMETERS_LIST[i]}.tif")
-            vals = dataset.stats(mask=basin)
+            vals = dataset.analysis.stats(mask=basin)
             ub.append(vals.loc[vals.index[0], "max"])
 
         # min values
         lb = list()
         for i in range(len(PARAMETERS_LIST)):
             dataset = Dataset.read_file(min_dir / f"{PARAMETERS_LIST[i]}.tif")
-            vals = dataset.stats(mask=basin)
+            vals = dataset.analysis.stats(mask=basin)
             lb.append(vals.loc[vals.index[0], "min"])
 
         par = pd.DataFrame(index=PARAMETERS_LIST)
@@ -284,7 +284,7 @@ class Inputs:
                 dataset = Dataset.read_file(
                     parameters_path / f"{PARAMETERS_LIST[i]}.tif"
                 )
-                vals = dataset.stats(mask=gdf)
+                vals = dataset.analysis.stats(mask=gdf)
                 stats.loc[PARAMETERS_LIST[i], :] = vals.loc[
                     :, ["min", "max", "mean", "std"]
                 ].values
@@ -399,7 +399,7 @@ class Inputs:
         avg = []
         for i in range(cube.time_length):
             dataset = cube.iloc(i)
-            stats = dataset.stats()
+            stats = dataset.analysis.stats()
             avg.append(stats.loc[stats.index[0], "mean"])
 
         return avg
