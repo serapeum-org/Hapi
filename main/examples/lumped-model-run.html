@@ -799,7 +799,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../api/runs.html" class="md-nav__link">
+      <a href="../api/validated.html" class="md-nav__link">
         
   
   
@@ -967,7 +967,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../api/distrrm.html" class="md-nav__link">
+      <a href="../api/engine-distributed.html" class="md-nav__link">
         
   
   
@@ -1079,7 +1079,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../api/rrm-parameters.html" class="md-nav__link">
+      <a href="../api/calibration-distribution.html" class="md-nav__link">
         
   
   
@@ -1572,10 +1572,10 @@ one file holding the paths, dates and settings, read by <code>Catchment.from_yam
 <ul>
 <li>First load the prepared lumped version of the HBV module inside Hapi, the triangular routing function and the wrapper function that runs the lumped model <code>RUN</code>.</li>
 </ul>
-<p><div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">hapi.rrm.hbv_bergestrom92</span><span class="w"> </span><span class="kn">import</span> <span class="n">HBVBergestrom92</span> <span class="k">as</span> <span class="n">HBVLumped</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">hapi.run</span><span class="w"> </span><span class="kn">import</span> <span class="n">Run</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">hapi.catchment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catchment</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">hapi.routing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Routing</span>
+<p><div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">hapi.conceptual.hbv_bergestrom92</span><span class="w"> </span><span class="kn">import</span> <span class="n">HBVBergestrom92</span> <span class="k">as</span> <span class="n">HBVLumped</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hapi.engine.run</span><span class="w"> </span><span class="kn">import</span> <span class="n">Run</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hapi.model.catchment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catchment</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hapi.engine.routing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Routing</span>
 </code></pre></div>
 - read the meteorological data, data has be in the form of numpy array with the following order [rainfall, ET, Temp, Tm], ET is the potential evapotranspiration, Temp is the temperature (C), and Tm is the long term monthly average temperature.</p>
 <p><div class="highlight"><pre><span></span><code><span class="n">Parameterpath</span> <span class="o">=</span> <span class="n">Comp</span> <span class="o">+</span> <span class="s2">"/data/lumped/Coello_Lumped2021-03-08_muskingum.txt"</span>

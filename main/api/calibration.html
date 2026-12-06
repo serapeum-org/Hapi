@@ -962,7 +962,7 @@
   
   
     <li class="md-nav__item">
-      <a href="runs.html" class="md-nav__link">
+      <a href="validated.html" class="md-nav__link">
         
   
   
@@ -1130,7 +1130,7 @@
   
   
     <li class="md-nav__item">
-      <a href="distrrm.html" class="md-nav__link">
+      <a href="engine-distributed.html" class="md-nav__link">
         
   
   
@@ -1242,7 +1242,7 @@
   
   
     <li class="md-nav__item">
-      <a href="rrm-parameters.html" class="md-nav__link">
+      <a href="calibration-distribution.html" class="md-nav__link">
         
   
   
@@ -1960,7 +1960,7 @@ consumes.</p>
 
 <p><span class="doc-section-title">Examples:</span></p>
     <div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">hapi.calibration</span><span class="w"> </span><span class="kn">import</span> <span class="n">Calibration</span>      <span class="c1"># doctest: +SKIP</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">hapi.catchment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catchment</span>          <span class="c1"># doctest: +SKIP</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">hapi.model.catchment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catchment</span>          <span class="c1"># doctest: +SKIP</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="n">model</span> <span class="o">=</span> <span class="n">Catchment</span><span class="o">.</span><span class="n">from_yaml</span><span class="p">(</span><span class="s2">"coello.yaml"</span><span class="p">)</span>    <span class="c1"># doctest: +SKIP</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="n">calibration</span> <span class="o">=</span> <span class="n">Calibration</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>              <span class="c1"># doctest: +SKIP</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="n">calibration</span><span class="o">.</span><span class="n">read_parameters_bound</span><span class="p">(</span><span class="n">upper</span><span class="p">,</span> <span class="n">lower</span><span class="p">)</span>   <span class="c1"># doctest: +SKIP</span>
@@ -1975,7 +1975,7 @@ consumes.</p>
 
 
               <details class="mkdocstrings-source">
-                <summary>Source code in <code>src/hapi/calibration.py</code></summary>
+                <summary>Source code in <code>src/hapi/calibration/search.py</code></summary>
                 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 96</span>
 <span class="normal"> 97</span>
 <span class="normal"> 98</span>
@@ -2886,7 +2886,7 @@ consumes.</p>
 <span class="sd">    Examples:</span>
 <span class="sd">        ```python</span>
 <span class="sd">        &gt;&gt;&gt; from hapi.calibration import Calibration      # doctest: +SKIP</span>
-<span class="sd">        &gt;&gt;&gt; from hapi.catchment import Catchment          # doctest: +SKIP</span>
+<span class="sd">        &gt;&gt;&gt; from hapi.model.catchment import Catchment          # doctest: +SKIP</span>
 <span class="sd">        &gt;&gt;&gt; model = Catchment.from_yaml("coello.yaml")    # doctest: +SKIP</span>
 <span class="sd">        &gt;&gt;&gt; calibration = Calibration(model)              # doctest: +SKIP</span>
 <span class="sd">        &gt;&gt;&gt; calibration.read_parameters_bound(upper, lower)   # doctest: +SKIP</span>
@@ -3004,7 +3004,7 @@ consumes.</p>
 <span class="sd">        The copy is a full `(rows, cols, n_parameters)` cube and stays alive as long as the</span>
 <span class="sd">        results object holding it does. On the Coello grid that is 13x14x12 floats; on a</span>
 <span class="sd">        1000x1000 grid it is about 96 MB per retained result, in the same loop</span>
-<span class="sd">        :attr:`~hapi.runs.DistributedRun.keep_state_variables` exists to keep small. Nothing</span>
+<span class="sd">        :attr:`~hapi.simulation.validated.DistributedRun.keep_state_variables` exists to keep small. Nothing</span>
 <span class="sd">        bounds it, because correctness came first -- provenance that describes a different</span>
 <span class="sd">        trial is worse than provenance that costs memory.</span>
 
@@ -3036,7 +3036,7 @@ consumes.</p>
 <span class="sd">        so there may be nothing to narrow yet, and the first trial checks it then.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            **narrowing: Forwarded to :meth:`~hapi.runs.DistributedRun.from_model`.</span>
+<span class="sd">            **narrowing: Forwarded to :meth:`~hapi.simulation.validated.DistributedRun.from_model`.</span>
 
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError: The objective function is unread, or the model's inputs disagree.</span>
@@ -3164,7 +3164,7 @@ consumes.</p>
 <span class="sd">                ```python</span>
 <span class="sd">                &gt;&gt;&gt; import statista.descriptors as metrics</span>
 <span class="sd">                &gt;&gt;&gt; from hapi.calibration import Calibration</span>
-<span class="sd">                &gt;&gt;&gt; from hapi.catchment import Catchment</span>
+<span class="sd">                &gt;&gt;&gt; from hapi.model.catchment import Catchment</span>
 <span class="sd">                &gt;&gt;&gt; coello = Calibration(Catchment("coello", "2009-01-01", "2009-01-10"))</span>
 <span class="sd">                &gt;&gt;&gt; coello.read_objective_function(metrics.rmse, [0.5, "outlet"])</span>
 <span class="sd">                Objective function is read successfully</span>
@@ -3175,7 +3175,7 @@ consumes.</p>
 <span class="sd">            - Something that cannot be called is refused where it is registered:</span>
 <span class="sd">                ```python</span>
 <span class="sd">                &gt;&gt;&gt; from hapi.calibration import Calibration</span>
-<span class="sd">                &gt;&gt;&gt; from hapi.catchment import Catchment</span>
+<span class="sd">                &gt;&gt;&gt; from hapi.model.catchment import Catchment</span>
 <span class="sd">                &gt;&gt;&gt; coello = Calibration(Catchment("coello", "2009-01-01", "2009-01-10"))</span>
 <span class="sd">                &gt;&gt;&gt; coello.read_objective_function("rmse", [])</span>
 <span class="sd">                Traceback (most recent call last):</span>
@@ -3298,7 +3298,7 @@ consumes.</p>
 
 <span class="sd">        Args:</span>
 <span class="sd">            spatial_var_fun: The spatial-distribution object that maps the optimiser's flat</span>
-<span class="sd">                vector onto the model's grid. See :class:`~hapi.protocols.SpatialDistribution`</span>
+<span class="sd">                vector onto the model's grid. See :class:`~hapi.simulation.protocols.SpatialDistribution`</span>
 <span class="sd">                for the four members read off it.</span>
 <span class="sd">            optimization_args: A list of three elements:</span>
 <span class="sd">                - `optimization_args[0]` (dict): Harmony Search API</span>
@@ -3446,7 +3446,7 @@ consumes.</p>
 
 <span class="sd">        Args:</span>
 <span class="sd">            spatial_var_fun: The spatial-distribution object. See</span>
-<span class="sd">                :class:`~hapi.protocols.SpatialDistribution`.</span>
+<span class="sd">                :class:`~hapi.simulation.protocols.SpatialDistribution`.</span>
 <span class="sd">            optimization_args: A list of three elements:</span>
 <span class="sd">                - `optimization_args[0]` (dict): Harmony Search API</span>
 <span class="sd">                  objective arguments (e.g., HMS, HMCR, PAR).</span>
@@ -3780,7 +3780,7 @@ consumes.</p>
                 <code>model</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-internal" title="&lt;code&gt;hapi.catchment.Catchment&lt;/code&gt;" href="catchment.html#hapi.catchment.Catchment">Catchment</a></code>
+                  <code><a class="autorefs autorefs-internal" title="&lt;code&gt;hapi.model.catchment.Catchment&lt;/code&gt;" href="catchment.html#hapi.model.catchment.Catchment">Catchment</a></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -3820,7 +3820,7 @@ replaced once per trial vector, so it comes back carrying the last set tried.</p
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>src/hapi/calibration.py</code></summary>
+              <summary>Source code in <code>src/hapi/calibration/search.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">134</span>
 <span class="normal">135</span>
 <span class="normal">136</span>
@@ -4031,7 +4031,7 @@ maps them onto the grid.</p>
           </tr>
           <tr class="doc-section-item">
             <td>
-                  <code><span title="hapi.calibration.ObjectiveFunctionArityError">ObjectiveFunctionArityError</span></code>
+                  <code><span title="hapi.calibration.search.ObjectiveFunctionArityError">ObjectiveFunctionArityError</span></code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -4057,7 +4057,7 @@ dict.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>src/hapi/calibration.py</code></summary>
+              <summary>Source code in <code>src/hapi/calibration/search.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">795</span>
 <span class="normal">796</span>
 <span class="normal">797</span>
@@ -4474,12 +4474,12 @@ this method:</p>
                 <code>spatial_var_fun</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-internal" title="&lt;code&gt;hapi.protocols.SpatialDistribution&lt;/code&gt;" href="protocols.html#hapi.protocols.SpatialDistribution">SpatialDistribution</a></code>
+                  <code><a class="autorefs autorefs-internal" title="&lt;code&gt;hapi.simulation.protocols.SpatialDistribution&lt;/code&gt;" href="protocols.html#hapi.simulation.protocols.SpatialDistribution">SpatialDistribution</a></code>
             </td>
             <td>
               <div class="doc-md-description">
                 <p>The spatial-distribution object. See
-:class:<code>~hapi.protocols.SpatialDistribution</code>.</p>
+:class:<code>~hapi.simulation.protocols.SpatialDistribution</code>.</p>
               </div>
             </td>
             <td>
@@ -4590,7 +4590,7 @@ dict.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>src/hapi/calibration.py</code></summary>
+              <summary>Source code in <code>src/hapi/calibration/search.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">662</span>
 <span class="normal">663</span>
 <span class="normal">664</span>
@@ -4746,7 +4746,7 @@ dict.</p>
 
 <span class="sd">    Args:</span>
 <span class="sd">        spatial_var_fun: The spatial-distribution object. See</span>
-<span class="sd">            :class:`~hapi.protocols.SpatialDistribution`.</span>
+<span class="sd">            :class:`~hapi.simulation.protocols.SpatialDistribution`.</span>
 <span class="sd">        optimization_args: A list of three elements:</span>
 <span class="sd">            - `optimization_args[0]` (dict): Harmony Search API</span>
 <span class="sd">              objective arguments (e.g., HMS, HMCR, PAR).</span>
@@ -4960,7 +4960,7 @@ whose per-cell values are contributions rather than discharges.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>src/hapi/calibration.py</code></summary>
+              <summary>Source code in <code>src/hapi/calibration/search.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">439</span>
 <span class="normal">440</span>
 <span class="normal">441</span>
@@ -5199,7 +5199,7 @@ becomes an empty list.</p>
 <li>The arguments are kept as given, and <code>None</code> becomes an empty list:
     <div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">import</span><span class="w"> </span><span class="nn">statista.descriptors</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">metrics</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">hapi.calibration</span><span class="w"> </span><span class="kn">import</span> <span class="n">Calibration</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">hapi.catchment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catchment</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">hapi.model.catchment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catchment</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="n">coello</span> <span class="o">=</span> <span class="n">Calibration</span><span class="p">(</span><span class="n">Catchment</span><span class="p">(</span><span class="s2">"coello"</span><span class="p">,</span> <span class="s2">"2009-01-01"</span><span class="p">,</span> <span class="s2">"2009-01-10"</span><span class="p">))</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="n">coello</span><span class="o">.</span><span class="n">read_objective_function</span><span class="p">(</span><span class="n">metrics</span><span class="o">.</span><span class="n">rmse</span><span class="p">,</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="s2">"outlet"</span><span class="p">])</span>
 <span class="n">Objective</span> <span class="n">function</span> <span class="ow">is</span> <span class="n">read</span> <span class="n">successfully</span>
@@ -5208,7 +5208,7 @@ becomes an empty list.</p>
 </code></pre></div></li>
 <li>Something that cannot be called is refused where it is registered:
     <div class="highlight"><pre><span></span><code><span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">hapi.calibration</span><span class="w"> </span><span class="kn">import</span> <span class="n">Calibration</span>
-<span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">hapi.catchment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catchment</span>
+<span class="o">&gt;&gt;&gt;</span> <span class="kn">from</span><span class="w"> </span><span class="nn">hapi.model.catchment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catchment</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="n">coello</span> <span class="o">=</span> <span class="n">Calibration</span><span class="p">(</span><span class="n">Catchment</span><span class="p">(</span><span class="s2">"coello"</span><span class="p">,</span> <span class="s2">"2009-01-01"</span><span class="p">,</span> <span class="s2">"2009-01-10"</span><span class="p">))</span>
 <span class="o">&gt;&gt;&gt;</span> <span class="n">coello</span><span class="o">.</span><span class="n">read_objective_function</span><span class="p">(</span><span class="s2">"rmse"</span><span class="p">,</span> <span class="p">[])</span>
 <span class="n">Traceback</span> <span class="p">(</span><span class="n">most</span> <span class="n">recent</span> <span class="n">call</span> <span class="n">last</span><span class="p">):</span>
@@ -5219,7 +5219,7 @@ becomes an empty list.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>src/hapi/calibration.py</code></summary>
+              <summary>Source code in <code>src/hapi/calibration/search.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">379</span>
 <span class="normal">380</span>
 <span class="normal">381</span>
@@ -5303,7 +5303,7 @@ becomes an empty list.</p>
 <span class="sd">            ```python</span>
 <span class="sd">            &gt;&gt;&gt; import statista.descriptors as metrics</span>
 <span class="sd">            &gt;&gt;&gt; from hapi.calibration import Calibration</span>
-<span class="sd">            &gt;&gt;&gt; from hapi.catchment import Catchment</span>
+<span class="sd">            &gt;&gt;&gt; from hapi.model.catchment import Catchment</span>
 <span class="sd">            &gt;&gt;&gt; coello = Calibration(Catchment("coello", "2009-01-01", "2009-01-10"))</span>
 <span class="sd">            &gt;&gt;&gt; coello.read_objective_function(metrics.rmse, [0.5, "outlet"])</span>
 <span class="sd">            Objective function is read successfully</span>
@@ -5314,7 +5314,7 @@ becomes an empty list.</p>
 <span class="sd">        - Something that cannot be called is refused where it is registered:</span>
 <span class="sd">            ```python</span>
 <span class="sd">            &gt;&gt;&gt; from hapi.calibration import Calibration</span>
-<span class="sd">            &gt;&gt;&gt; from hapi.catchment import Catchment</span>
+<span class="sd">            &gt;&gt;&gt; from hapi.model.catchment import Catchment</span>
 <span class="sd">            &gt;&gt;&gt; coello = Calibration(Catchment("coello", "2009-01-01", "2009-01-10"))</span>
 <span class="sd">            &gt;&gt;&gt; coello.read_objective_function("rmse", [])</span>
 <span class="sd">            Traceback (most recent call last):</span>
@@ -5468,7 +5468,7 @@ rule <code>_parameter_set</code> checks each one against.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>src/hapi/calibration.py</code></summary>
+              <summary>Source code in <code>src/hapi/calibration/search.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">157</span>
 <span class="normal">158</span>
 <span class="normal">159</span>
@@ -5586,12 +5586,12 @@ this method:</p>
                 <code>spatial_var_fun</code>
             </td>
             <td>
-                  <code><a class="autorefs autorefs-internal" title="&lt;code&gt;hapi.protocols.SpatialDistribution&lt;/code&gt;" href="protocols.html#hapi.protocols.SpatialDistribution">SpatialDistribution</a></code>
+                  <code><a class="autorefs autorefs-internal" title="&lt;code&gt;hapi.simulation.protocols.SpatialDistribution&lt;/code&gt;" href="protocols.html#hapi.simulation.protocols.SpatialDistribution">SpatialDistribution</a></code>
             </td>
             <td>
               <div class="doc-md-description">
                 <p>The spatial-distribution object that maps the optimiser's flat
-vector onto the model's grid. See :class:<code>~hapi.protocols.SpatialDistribution</code>
+vector onto the model's grid. See :class:<code>~hapi.simulation.protocols.SpatialDistribution</code>
 for the four members read off it.</p>
               </div>
             </td>
@@ -5703,7 +5703,7 @@ dict.</p>
 
 
             <details class="mkdocstrings-source">
-              <summary>Source code in <code>src/hapi/calibration.py</code></summary>
+              <summary>Source code in <code>src/hapi/calibration/search.py</code></summary>
               <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">511</span>
 <span class="normal">512</span>
 <span class="normal">513</span>
@@ -5880,7 +5880,7 @@ dict.</p>
 
 <span class="sd">    Args:</span>
 <span class="sd">        spatial_var_fun: The spatial-distribution object that maps the optimiser's flat</span>
-<span class="sd">            vector onto the model's grid. See :class:`~hapi.protocols.SpatialDistribution`</span>
+<span class="sd">            vector onto the model's grid. See :class:`~hapi.simulation.protocols.SpatialDistribution`</span>
 <span class="sd">            for the four members read off it.</span>
 <span class="sd">        optimization_args: A list of three elements:</span>
 <span class="sd">            - `optimization_args[0]` (dict): Harmony Search API</span>

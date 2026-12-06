@@ -799,7 +799,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../api/runs.html" class="md-nav__link">
+      <a href="../api/validated.html" class="md-nav__link">
         
   
   
@@ -967,7 +967,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../api/distrrm.html" class="md-nav__link">
+      <a href="../api/engine-distributed.html" class="md-nav__link">
         
   
   
@@ -1079,7 +1079,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../api/rrm-parameters.html" class="md-nav__link">
+      <a href="../api/calibration-distribution.html" class="md-nav__link">
         
   
   
@@ -1728,9 +1728,9 @@ one file holding the paths, dates and settings, read by <code>Catchment.from_yam
 <span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dt</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">osgeo</span><span class="w"> </span><span class="kn">import</span> <span class="n">gdal</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">hapi.calibration</span><span class="w"> </span><span class="kn">import</span> <span class="n">Calibration</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">hapi.catchment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catchment</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hapi.model.catchment</span><span class="w"> </span><span class="kn">import</span> <span class="n">Catchment</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">hapi.inputs</span><span class="w"> </span><span class="kn">import</span> <span class="n">FlowNetwork</span><span class="p">,</span> <span class="n">MeteoInputs</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">hapi.rrm.hbv_bergestrom92</span><span class="w"> </span><span class="kn">import</span> <span class="n">HBVBergestrom92</span> <span class="k">as</span> <span class="n">HBV</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">hapi.conceptual.hbv_bergestrom92</span><span class="w"> </span><span class="kn">import</span> <span class="n">HBVBergestrom92</span> <span class="k">as</span> <span class="n">HBV</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">statista.descriptors</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">metrics</span>
 
@@ -1775,7 +1775,7 @@ one file holding the paths, dates and settings, read by <code>Catchment.from_yam
 <ul>
 <li>The <code>DistParameters</code> distribute the parameter vector on the cells following some spatial logic (same set of parameters for all cells, different parameters for each cell, HRU, different parameters for each class in an additional map)</li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">hapi.rrm.parameters</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parameters</span> <span class="k">as</span> <span class="n">DP</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">hapi.calibration.distribution</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parameters</span> <span class="k">as</span> <span class="n">DP</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pyramids.dataset</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>
 
 <span class="c1"># A pyramids `Dataset`, not a bare GDAL handle — `Parameters.__init__` refuses anything else.</span>
