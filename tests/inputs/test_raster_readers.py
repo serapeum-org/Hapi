@@ -4,7 +4,7 @@ Covers ``FlowNetwork.from_rasters`` and
 ``Catchment.read_flow_path_length`` — the three readers changed on
 ``refactor/delegate-gis-to-pyramids``, where a hand-rolled
 ``math.isclose(..., rel_tol=0.001)`` loop was replaced by
-``Dataset.read_array(masked=True)``.
+``Dataset.io.read_array(masked=True)``.
 
 The behavioural centrepiece is the *near-sentinel* case: the old tolerance masked any
 value within 0.1% of the no-data marker, so a legitimate ``-9990`` beside a ``-9999``
@@ -219,7 +219,7 @@ class TestReadFlowAcc:
         """Test that ``no_elem`` is counted from the masked array, not by a fuzzy comparison.
 
         Test scenario:
-            Guards against "simplifying" the count to ``Dataset.count_domain_cells()``.
+            Guards against "simplifying" the count to ``Dataset.analysis.count_domain_cells()``.
             That helper re-reads the raster and compares with ``is_no_data``'s default
             relative tolerance, which masks values within 0.1% of the sentinel: on this
             raster it reports 3 domain cells where the masked array correctly has 4.
