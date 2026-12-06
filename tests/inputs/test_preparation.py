@@ -169,7 +169,7 @@ def test_create_lumped_parameter():
     expected = []
     for i in range(cube.time_length):
         dataset = cube.iloc(i)
-        arr = dataset.read_array(band=0).astype(np.float64)
+        arr = dataset.io.read_array(band=0).astype(np.float64)
         valid = arr[~np.isclose(arr, dataset.no_data_value[0], rtol=1e-5)]
         expected.append(valid.mean())
     assert len(lumped_data) == 10
@@ -496,7 +496,7 @@ class TestReadRastersOrdering:
                 np.full((4, 4), float(i), dtype=np.float32),
                 geo_ref=GeoReference(geo=(0.0, 0.05, 0.0, 0.2, 0.0, -0.05), epsg=4326),
                 no_data_value=-9999.0,
-            ).to_file(tmp_path / f"{i}_Par_x.tif")
+            ).io.to_file(tmp_path / f"{i}_Par_x.tif")
         return tmp_path
 
     def test_numeric_mode_orders_by_value_not_lexicographically(self, unpadded_rasters):
@@ -554,7 +554,7 @@ class TestReadRastersDateInference:
                 np.full((4, 4), float(i + 1), dtype=np.float32),
                 geo_ref=GeoReference(geo=(0.0, 0.05, 0.0, 0.2, 0.0, -0.05), epsg=4326),
                 no_data_value=-9999.0,
-            ).to_file(tmp_path / f"{i}_precip_2009.01.{i + 1:02d}.tif")
+            ).io.to_file(tmp_path / f"{i}_precip_2009.01.{i + 1:02d}.tif")
         return tmp_path
 
     @pytest.mark.parametrize(
@@ -668,7 +668,7 @@ class TestReadRastersDateInference:
                 np.full((4, 4), float(day), dtype=np.float32),
                 geo_ref=GeoReference(geo=(0.0, 0.05, 0.0, 0.2, 0.0, -0.05), epsg=4326),
                 no_data_value=-9999.0,
-            ).to_file(tmp_path / f"precip_{day:02d}.02.1990.tif")
+            ).io.to_file(tmp_path / f"precip_{day:02d}.02.1990.tif")
 
         with pytest.warns(UserWarning, match="file_name_data_fmt"):
             read_rasters(tmp_path, regex_string=r"\d{2}.\d{2}.\d{4}", date=True)

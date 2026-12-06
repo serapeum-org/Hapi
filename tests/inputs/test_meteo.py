@@ -219,7 +219,7 @@ class TestPerVariableOverrides:
                         geo=(0.0, 0.05, 0.0, 0.2, 0.0, -0.05), epsg=4326
                     ),
                     no_data_value=-9999.0,
-                ).to_file(folder / pattern.format(day=day))
+                ).io.to_file(folder / pattern.format(day=day))
             folders[name] = folder
         return folders
 
@@ -411,7 +411,7 @@ class TestWritingNetcdf:
                     geo=(0.0, 4000.0, 0.0, 12000.0, 0.0, -4000.0), epsg=32618
                 ),
                 no_data_value=-9999.0,
-            ).to_file(tmp_path / f"undated_{i}.tif")
+            ).io.to_file(tmp_path / f"undated_{i}.tif")
 
         with pytest.warns(UserWarning, match="matched no file name"):
             with pytest.raises(ValueError, match="no calendar"):
@@ -500,7 +500,7 @@ class TestWritingNetcdf:
                         geo=(0.0, 4000.0, 0.0, 12000.0, 0.0, -4000.0), epsg=32618
                     ),
                     no_data_value=-9999.0,
-                ).to_file(folder / f"v_2009.01.{day:02d}.tif")
+                ).io.to_file(folder / f"v_2009.01.{day:02d}.tif")
             MeteoInputs.raster_folder_to_netcdf(folder, tmp_path / f"{name}.nc")
 
         out = MeteoInputs.combine_netcdf_files(
@@ -667,7 +667,7 @@ class TestNetcdfWindow:
                     geo=(0.0, 4000.0, 0.0, 12000.0, 0.0, -4000.0), epsg=32618
                 ),
                 no_data_value=-9999.0,
-            ).to_file(tmp_path / f"plain_{i}.tif")
+            ).io.to_file(tmp_path / f"plain_{i}.tif")
         undated = tmp_path / "undated.nc"
         DatasetCollection.from_files(tmp_path, glob="*.tif").to_netcdf(undated)
 
@@ -1155,7 +1155,7 @@ def numbered_rasters(tmp_path) -> Path:
                 geo=(0.0, 4000.0, 0.0, 12000.0, 0.0, -4000.0), epsg=32618
             ),
             no_data_value=-9999.0,
-        ).to_file(tmp_path / f"{i}_par.tif")
+        ).io.to_file(tmp_path / f"{i}_par.tif")
     return tmp_path
 
 
@@ -1179,7 +1179,7 @@ class TestReadRasters:
                 geo=(0.0, 4000.0, 0.0, 8000.0, 0.0, -4000.0), epsg=32618
             ),
             no_data_value=-9999.0,
-        ).to_file(tmp_path / "no_index_here.tif")
+        ).io.to_file(tmp_path / "no_index_here.tif")
 
         with pytest.raises(ValueError, match="matched no number"):
             read_rasters(tmp_path, regex_string=r"\d+", date=False)
@@ -1459,7 +1459,7 @@ class TestVariableSelectionAndCalendar:
                     geo=(0.0, 4000.0, 0.0, 12000.0, 0.0, -4000.0), epsg=32618
                 ),
                 no_data_value=-9999.0,
-            ).to_file(tmp_path / f"plain_{i}.tif")
+            ).io.to_file(tmp_path / f"plain_{i}.tif")
         undated = tmp_path / "undated.nc"
         DatasetCollection.from_files(tmp_path, glob="*.tif").to_netcdf(undated)
 

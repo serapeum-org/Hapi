@@ -225,6 +225,14 @@ env = [
 ]
 pythonpath = ["src"]
 testpaths = ["tests"]
+# Fail on a pyramids deprecation instead of printing it. pyramids 0.83 moved the public
+# API onto engine accessors (`ds.io`, `ds.analysis`, `ds.cell`, `nc.variables`) and left the
+# flat facades as warning shims, some already dated for removal in 0.90.0. Matching the
+# message rather than a module keeps the rule on pyramids' own wording: the warning is
+# attributed to the Hapi line that made the call, so no module filter would catch it.
+filterwarnings = [
+    "error:.*is deprecated and will be removed.*:DeprecationWarning",
+]
 # Abort a stuck test instead of hanging CI.
 timeout = 300
 faulthandler_timeout = 120
