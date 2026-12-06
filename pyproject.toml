@@ -225,11 +225,19 @@ env = [
 ]
 pythonpath = ["src"]
 testpaths = ["tests"]
-# Fail on a pyramids deprecation instead of printing it. pyramids 0.83 moved the public
-# API onto engine accessors (`ds.io`, `ds.analysis`, `ds.cell`, `nc.variables`) and left the
-# flat facades as warning shims, some already dated for removal in 0.90.0. Matching the
-# message rather than a module keeps the rule on pyramids' own wording: the warning is
-# attributed to the Hapi line that made the call, so no module filter would catch it.
+# Fail on a "will be removed" deprecation instead of printing it. pyramids 0.83 moved the
+# public API onto engine accessors (`ds.io`, `ds.analysis`, `ds.cell`, `nc.variables`) and
+# left the flat facades as warning shims, some already dated for removal in 0.90.0; this is
+# what keeps Hapi from drifting back onto them.
+#
+# It matches on the message, not the module, and is therefore NOT pyramids-specific: a
+# numpy or pandas deprecation worded the same way fails the suite too. That is deliberate
+# twice over. A module filter cannot work -- pyramids warns with `stacklevel=2`, so Python
+# attributes the warning to the Hapi line that made the call, and `module` is matched
+# against that frame, never against `pyramids.*`. And a dependency announcing a removal is
+# worth the same early failure. If an upstream deprecation Hapi cannot act on starts
+# breaking CI, add a narrower `ignore` entry below this one for that one message rather
+# than widening the rule.
 filterwarnings = [
     "error:.*is deprecated and will be removed.*:DeprecationWarning",
 ]
