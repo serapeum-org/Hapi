@@ -124,20 +124,29 @@ class TestDistributedReadersTakeAPath:
         )
 
     def test_flow_path_length_takes_a_path(
-        self, distributed_from_paths: Catchment, coello_acc_path: str
+        self, coello_start_date: str, coello_end_date: str, coello_acc_path: str
     ):
         """Test that `read_flow_path_length` accepts a `Path`.
 
         Args:
-            distributed_from_paths: A model whose grid the raster has to match.
-            coello_acc_path: Stands in as a same-grid raster to read.
+            coello_start_date: Start of the run.
+            coello_end_date: End of the run.
+            coello_acc_path: Stands in as a raster on the Coello grid to read.
 
         Test scenario:
             The reader forwards straight to pyramids, and its docstring already promised
-            `str | Path` while its annotation said `str`. Any raster on the model's own grid
-            proves the argument is accepted.
+            `str | Path` while its annotation said `str`. Any raster on the Coello grid
+            proves the argument is accepted. It builds its own `Catchment` rather than
+            taking the module-scoped one: `read_flow_path_length` is a mutator, and leaving
+            `flow_path_length_arr` set on a shared model makes the tests after it depend on
+            the order they run in.
         """
-        model = distributed_from_paths
+        model = Catchment(
+            "coello-flow-path-length",
+            coello_start_date,
+            coello_end_date,
+            spatial_resolution="Distributed",
+        )
         model.read_flow_path_length(Path(coello_acc_path))
 
         assert model.flow_path_length_arr is not None, (
