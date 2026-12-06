@@ -28,6 +28,43 @@ from loguru import logger
 BASE_URL = "https://api.figshare.com/v2"
 
 
+def _destination_within(directory: Path, name: str) -> Path:
+    """Place `name` directly inside `directory`, refusing anything that escapes it.
+
+    Figshare supplies the file name, so it is remote input. An absolute name replaces
+    the directory outright (`Path("downloads") / "C:/evil.exe"` is `C:/evil.exe`) and a
+    name carrying `..` climbs out of it, so joining the two unchecked lets the API
+    decide where the bytes land.
+
+    Args:
+        directory: Directory the caller asked to download into.
+        name: File name as reported by the Figshare API.
+
+    Returns:
+        Path: Absolute path to `name` directly inside `directory`.
+
+    Raises:
+        ValueError: If `name` does not resolve to a file sitting directly in
+            `directory`.
+
+    Examples:
+        >>> _destination_within(Path("downloads"), "01_TT.tif").name
+        '01_TT.tif'
+        >>> _destination_within(
+        ...     Path("downloads"), "../escaped.tif"
+        ... )  # doctest: +ELLIPSIS
+        Traceback (most recent call last):
+        ValueError: refusing to write '../escaped.tif' outside ...
+    """
+    directory = directory.resolve()
+    candidate = (directory / name).resolve()
+    if candidate.parent != directory:
+        raise ValueError(
+            f"refusing to write {name!r} outside {directory}: it resolves to {candidate}"
+        )
+    return candidate
+
+
 class FigshareAPIClient:
     """A client for interacting with the Figshare API.
 
@@ -181,9 +218,10 @@ class FileManager:
         if scheme not in allowed_schemes:
             raise ValueError(f"URL scheme '{scheme}' is not allowed.")
 
-        download_path = (
-            Path(download_path) if isinstance(download_path, str) else download_path
-        )
+        # `resolve()` collapses any `..` before the path reaches `open()`. A caller
+        # that builds the name from remote data must also constrain it to the
+        # directory it meant -- see `_destination_within`.
+        download_path = Path(download_path).resolve()
         download_path.parent.mkdir(parents=True, exist_ok=True)
 
         # Perform the download. The timeout bounds each socket operation
@@ -377,7 +415,7 @@ class ParameterManager:
         files = self.list_files(set_id, version)
 
         for file in files:
-            dest_path = download_dir / file["name"]
+            dest_path = _destination_within(download_dir, file["name"])
             FileManager.download_file(file["download_url"], dest_path)
 
     def get_article_id(self, set_id: int | str) -> int:

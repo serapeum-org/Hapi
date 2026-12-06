@@ -781,24 +781,13 @@ class Parameters:
             before calling this method: `raster`, `no_parameters`,
             `no_lumped_par`, and `HRUs`.
         """
-        if not self.HRUs:
-            if self.no_lumped_par > 0:
-                # self.ParametersNO = (self.no_elem *( self.no_parameters - self.no_lumped_par)) + self.no_lumped_par
-                self.ParametersNO = (
-                    self.no_elem * self.no_parameters
-                ) + self.no_lumped_par
-            else:
-                # if there is no lumped parameters
-                self.ParametersNO = self.no_elem * self.no_parameters
+        # `HRUs` does not enter the count: the branch on it used to carry two
+        # byte-identical bodies, so the total is the same either way.
+        if self.no_lumped_par > 0:
+            self.ParametersNO = (self.no_elem * self.no_parameters) + self.no_lumped_par
         else:
-            if self.no_lumped_par > 0:
-                # self.ParametersNO = (self.no_elem * (self.no_parameters - self.no_lumped_par)) + self.no_lumped_par
-                self.ParametersNO = (
-                    self.no_elem * self.no_parameters
-                ) + self.no_lumped_par
-            else:
-                # if there is no lumped parameters
-                self.ParametersNO = self.no_elem * self.no_parameters
+            # if there is no lumped parameters
+            self.ParametersNO = self.no_elem * self.no_parameters
 
     def save_parameters(self, path: str | Path):
         """Save distributed parameters as raster files.

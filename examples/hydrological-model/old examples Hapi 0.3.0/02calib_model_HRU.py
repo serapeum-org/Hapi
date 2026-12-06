@@ -118,7 +118,7 @@ Qobs[6] = np.loadtxt(path + "Discharge/Qout_c.txt")
 Qobs = Qobs.as_matrix()
 
 stations = pd.read_excel(
-    path + "Discharge/stations/4000/Q.xlsx", sheetname="coordinates", convert_float=True
+    path + "Discharge/stations/4000/Q.xlsx", sheet_name="coordinates"
 )
 coordinates = stations[["id", "x", "y", "weight"]][:]
 
